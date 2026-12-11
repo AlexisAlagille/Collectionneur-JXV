@@ -20,6 +20,7 @@
         {% endif %}
     </head>
     <body>
+        {% if app.user %}
         <header class="site-header">
             <nav class="site-nav" aria-label="Navigation principale">
                 <a class="brand" href="/" aria-label="ArcadeVault - Accueil">
@@ -50,6 +51,7 @@
                 </button>
             </nav>
         </header>
+        {% endif %}
 
         <main>
             {% block body %}{% endblock %}
