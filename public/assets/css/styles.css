@@ -495,8 +495,7 @@ footer span {
     transition: color 150ms ease;
 }
 
-.site-header .primary-links a:hover,
-.site-header .primary-links a[aria-current="page"] {
+.site-header .primary-links a:hover{
     color: #d3ff58;
 }
 
