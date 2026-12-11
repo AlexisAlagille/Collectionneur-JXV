@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="login-page">
+        <header class="brand" aria-label="ArcadeVault">
+            <span class="brand__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                    <path d="M7.4 9.1h17.2c2.1 0 3.8 1.7 3.8 3.8v8.6c0 1.4-1.1 2.5-2.5 2.5h-2.1l-1.2-4.2h-12l-1.2 4.2H7.3A2.3 2.3 0 0 1 5 21.7v-8.8a3.8 3.8 0 0 1 2.4-3.8Z"/>
+                    <path d="M9.2 14.2h3.2v2.1H9.2zm1.6-1.6h2.1v5.3h-2.1zM20.2 14.5h2.1v2.1h-2.1zm-2.1 2.1h2.1v2.1h-2.1zm4.2 0h2.1v2.1h-2.1z" fill="#18211f"/>
+                </svg>
+            </span>
+            <span>ArcadeVault</span>
+        </header>
+
+        <section class="login-shell">
+            {% include 'auth/_login-hero.html.twig' %}
+
+            <section class="login-card registration-card" aria-labelledby="register-title">
+                <p class="login-card__step">02 <span>/</span> Inscription</p>
+                <h2 id="register-title">Créer un compte</h2>
+                <p class="login-card__intro">Créez votre espace pour commencer votre collection.</p>
+
+                {{ form_start(form, { action: path('app_register'), method: 'POST', attr: { class: 'login-form registration-form' } }) }}
+                    <div class="field">
+                        {{ form_label(form.nom, 'Nom') }}
+                        {{ form_widget(form.nom, { attr: { placeholder: 'Ex. Camille', autocomplete: 'given-name' } }) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+                    <div class="field">
+                        {{ form_label(form.prenom, 'Prénom') }}
+                        {{ form_widget(form.prenom, { attr: { placeholder: 'Ex. Martin', autocomplete: 'family-name' } }) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+                    <div class="field">
+                        {{ form_label(form.email, 'Adresse e-mail') }}
+                        {{ form_widget(form.email, { attr: { placeholder: 'vous@exemple.fr', autocomplete: 'email' } }) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                    <div class="field">
+                        {{ form_label(form.password.first, 'Mot de passe') }}
+                        {{ form_widget(form.password.first, { attr: { placeholder: 'Saisissez votre mot de passe', autocomplete: 'new-password' } }) }}
+                        <p class="field-help">Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre.</p>
+                    </div>
+                    <div class="field">
+                        {{ form_label(form.password.second, 'Confirmer le mot de passe') }}
+                        {{ form_widget(form.password.second, { attr: { placeholder: 'Saisissez à nouveau le mot de passe', autocomplete: 'new-password' } }) }}
+                        {{ form_errors(form.password) }}
+                    </div>
+                    <button class="submit-button" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+                {{ form_end(form) }}
+
+                <p class="signup">Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+            </section>
+        </section>
+
+        <footer>ArcadeVault <span>/</span> Archives personnelles</footer>
+    </main>
+{% endblock %}
