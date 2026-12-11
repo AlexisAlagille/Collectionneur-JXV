@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes consoles{% endblock %}
+
+{% block body %}
+
+
+    <h1>Mes consoles</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Éditeur</th>
+                <th>Ajoutée à la collection</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for console in consoles %}
+            <tr>
+                <td>{{ console.nomConsole }}</td>
+                <td>{{ console.editeur.nomEditeur }}</td>
+                <td>{{ console.dateMiseEnCollection|date('d/m/Y') }}</td>
+                <td>{{ console.typeConsole }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Aucune console trouvée.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
