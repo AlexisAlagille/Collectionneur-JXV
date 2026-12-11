@@ -1,0 +1,149 @@
+.site-header,
+.site-header * {
+    box-sizing: border-box;
+}
+
+.site-header {
+    width: 100%;
+    background: #0d1017;
+    border-bottom: 1px solid #1c222e;
+    color: #f4f4f5;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.site-header .site-nav {
+    min-height: 90px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #f4f4f5;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header .brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #d3ff58;
+    color: #11150b;
+}
+
+.site-header .brand-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.site-header .primary-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.site-header .primary-links a {
+    color: #aeb5c3;
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.site-header .primary-links a:hover,
+.site-header .primary-links a[aria-current="page"] {
+    color: #d3ff58;
+}
+
+.site-header .nav-spacer {
+    flex: 1;
+}
+
+.site-header .collection-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    color: #aeb5c3;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header .collection-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #aeb5c3;
+}
+
+.site-header .profile-button {
+    min-height: 52px;
+    padding: 0 19px;
+    border: 1px solid #303746;
+    border-radius: 10px;
+    background: #141821;
+    color: #f4f4f5;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.site-header .profile-button span {
+    margin-left: 5px;
+    font-size: 11px;
+}
+
+@media (max-width: 760px) {
+    .site-header .site-nav {
+        min-height: 74px;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .site-header .brand {
+        font-size: 21px;
+    }
+
+    .site-header .primary-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .site-header .primary-links a {
+        font-size: 14px;
+    }
+
+    .site-header .collection-link {
+        margin-left: auto;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .site-header .collection-dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    .site-header .profile-button {
+        min-height: 42px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+}
