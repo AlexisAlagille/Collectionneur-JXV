@@ -34,14 +34,14 @@
                 </a>
 
                 <div class="primary-links">
-                    <a href="/">Accueil</a>
-                    <a href="/jeux" aria-current="page">Jeux</a>
-                    <a href="/consoles">Consoles</a>
+                    <a href="{{ path('app_home') }}">Accueil</a>
+                    <a href="{{ path('app_games') }}" aria-current="page">Jeux</a>
+                    <a href="{{ path('app_consoles') }}">Consoles</a>
                 </div>
 
                 <span class="nav-spacer" aria-hidden="true"></span>
 
-                <a class="collection-link" href="/collection">
+                <a class="collection-link" href="{{ path('app_collection') }}">
                     <span class="collection-dot" aria-hidden="true"></span>
                     <span>MA COLLECTION</span>
                 </a>
