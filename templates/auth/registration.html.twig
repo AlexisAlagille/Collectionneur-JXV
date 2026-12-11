@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription | ArcadeVault{% endblock %}
+
+{% block body %}
+    <main class="auth-page">
+        {% include 'auth/_showcase.html.twig' %}
+
+        <section class="auth-main">
+            <div class="auth-card">
+                <p class="auth-step">02 / INSCRIPTION</p>
+                <h2>Créer un compte</h2>
+                <p class="auth-description">Créez votre espace pour commencer votre collection.</p>
+
+                {{ form_start(form, { action: path('app_register'), method: 'POST', attr: { class: 'auth-form' } }) }}
+                    <div class="form-field">
+                        {{ form_label(form.nom, 'Nom', { label_attr: { class: 'form-label' } }) }}
+                        {{ form_widget(form.nom, { attr: { class: 'form-input', placeholder: 'Ex. Camille', autocomplete: 'given-name' } }) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+                    <div class="form-field">
+                        {{ form_label(form.prenom, 'Prénom', { label_attr: { class: 'form-label' } }) }}
+                        {{ form_widget(form.prenom, { attr: { class: 'form-input', placeholder: 'Ex. Martin', autocomplete: 'family-name' } }) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+                    <div class="form-field">
+                        {{ form_label(form.email, 'Adresse e-mail', { label_attr: { class: 'form-label' } }) }}
+                        {{ form_widget(form.email, { attr: { class: 'form-input', placeholder: 'vous@exemple.fr', autocomplete: 'email' } }) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                    <div class="form-field">
+                        {{ form_label(form.password.first, 'Mot de passe', { label_attr: { class: 'form-label' } }) }}
+                        {{ form_widget(form.password.first, { attr: { class: 'form-input', placeholder: 'Saisissez votre mot de passe' } }) }}
+                        {{ form_errors(form.password) }}
+                    </div>
+                    <div class="form-field">
+                        {{ form_label(form.password.second, 'Confirmer le mot de passe', { label_attr: { class: 'form-label' } }) }}
+                        {{ form_widget(form.password.second, { attr: { class: 'form-input', placeholder: 'Saisissez à nouveau le mot de passe' } }) }}
+                    </div>
+                    <button class="auth-submit" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+                {{ form_end(form) }}
+
+                <div class="auth-card-footer">
+                    <span>Déjà un compte ?</span>
+                    <a href="{{ path('app_login') }}">Se connecter</a>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}
