@@ -30,6 +30,25 @@ class ConsoleRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findConsoleByIdForUser(int $id, User $user): ?Console
+    {
+        return $this->createQueryBuilder('console')
+            ->innerJoin('console.collectionneurs', 'owner')
+            ->leftJoin('console.fabricant', 'manufacturer')
+            ->addSelect('manufacturer')
+            ->leftJoin('console.image', 'image')
+            ->addSelect('image')
+            ->leftJoin('console.etats', 'state')
+            ->addSelect('state')
+            ->andWhere('owner = :user')
+            ->andWhere('console.id = :id')
+            ->setParameter('user', $user)
+            ->setParameter('id', $id)
+            ->distinct()
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /**
      * @return array<int, string>
      */

@@ -28,7 +28,7 @@
                 <div class="primary-links">
                     <a href="{{ path('app_accueil') }}"{% if app.request.attributes.get('_route') == 'app_accueil' %} aria-current="page"{% endif %}>Accueil</a>
                     <a href="{{ path('app_jeux') }}"{% if app.request.attributes.get('_route') in ['app_jeux', 'app_jeux_show', 'app_jeux_edit'] %} aria-current="page"{% endif %}>Jeux</a>
-                    <a href="{{ path('app_console') }}"{% if app.request.attributes.get('_route') in ['app_console', 'app_console_add'] %} aria-current="page"{% endif %}>Consoles</a>
+                    <a href="{{ path('app_console') }}"{% if app.request.attributes.get('_route') in ['app_console', 'app_console_add', 'app_console_show'] %} aria-current="page"{% endif %}>Consoles</a>
                 </div>
 
                 <span class="nav-spacer" aria-hidden="true"></span>

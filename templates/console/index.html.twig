@@ -82,52 +82,54 @@
                             data-added="{{ console.dateMiseEnCollection ? console.dateMiseEnCollection|date('Y') : '' }}"
                             data-release="{{ console.dateSortie ? console.dateSortie|date('Y') : '' }}"
                         >
-                            <div class="console-card__visual">
-                                {% if console.image and console.image.lien %}
-                                    {% set imageFilename = console.image.lien|split('/')|last %}
-                                    <img
-                                        class="console-card__image"
-                                        src="{{ asset('img/consoles/' ~ imageFilename) }}"
-                                        alt="{{ console.nomConsole }}"
-                                        loading="lazy"
-                                    >
-                                {% else %}
-                                    <div class="console-card__placeholder" role="img" aria-label="Image non renseignée pour {{ console.nomConsole }}">
-                                        <svg viewBox="0 0 180 100" aria-hidden="true">
-                                            <path d="M37 27h106c12 0 20 7 23 19l7 27c2 8-7 14-14 9l-19-14H40L21 82c-7 5-16-1-14-9l7-27c3-12 11-19 23-19Z"></path>
-                                            <path class="console-card__placeholder-detail" d="M44 48h30m-15-15v30m52-17h1m17 10h1"></path>
-                                        </svg>
-                                    </div>
-                                {% endif %}
-                                <span class="console-card__year">
-                                    {% if console.dateMiseEnCollection %}
-                                        Ajoutée en {{ console.dateMiseEnCollection|date('Y') }}
+                            <a class="console-card__link" href="{{ path('app_console_show', { id: console.id }) }}" aria-label="Voir les détails de {{ console.nomConsole }}">
+                                <div class="console-card__visual">
+                                    {% if console.image and console.image.lien %}
+                                        {% set imageFilename = console.image.lien|split('/')|last %}
+                                        <img
+                                            class="console-card__image"
+                                            src="{{ asset('img/consoles/' ~ imageFilename) }}"
+                                            alt="{{ console.nomConsole }}"
+                                            loading="lazy"
+                                        >
                                     {% else %}
-                                        Date non renseignée
+                                        <div class="console-card__placeholder" role="img" aria-label="Image non renseignée pour {{ console.nomConsole }}">
+                                            <svg viewBox="0 0 180 100" aria-hidden="true">
+                                                <path d="M37 27h106c12 0 20 7 23 19l7 27c2 8-7 14-14 9l-19-14H40L21 82c-7 5-16-1-14-9l7-27c3-12 11-19 23-19Z"></path>
+                                                <path class="console-card__placeholder-detail" d="M44 48h30m-15-15v30m52-17h1m17 10h1"></path>
+                                            </svg>
+                                        </div>
                                     {% endif %}
-                                </span>
-                                <span class="console-card__category">Matériel</span>
-                            </div>
+                                    <span class="console-card__year">
+                                        {% if console.dateMiseEnCollection %}
+                                            Ajoutée en {{ console.dateMiseEnCollection|date('Y') }}
+                                        {% else %}
+                                            Date non renseignée
+                                        {% endif %}
+                                    </span>
+                                    <span class="console-card__category">Matériel</span>
+                                </div>
 
-                            <div class="console-card__details">
-                                <p class="console-card__manufacturer">
-                                    {{ console.fabricant ? console.fabricant.nomFabricant : 'Fabricant non renseigné' }}
-                                </p>
-                                <h2 class="console-card__name">{{ console.nomConsole|default('Console sans nom') }}</h2>
-                                <div class="console-card__metadata">
-                                    {% if console.dateSortie %}
-                                        <span>Sortie : {{ console.dateSortie|date('Y') }}</span>
-                                    {% endif %}
-                                    <span>{{ console.typeConsole|default('Type non renseigné') }}</span>
+                                <div class="console-card__details">
+                                    <p class="console-card__manufacturer">
+                                        {{ console.fabricant ? console.fabricant.nomFabricant : 'Fabricant non renseigné' }}
+                                    </p>
+                                    <h2 class="console-card__name">{{ console.nomConsole|default('Console sans nom') }}</h2>
+                                    <div class="console-card__metadata">
+                                        {% if console.dateSortie %}
+                                            <span>Sortie : {{ console.dateSortie|date('Y') }}</span>
+                                        {% endif %}
+                                        <span>{{ console.typeConsole|default('Type non renseigné') }}</span>
+                                    </div>
+                                    <div class="console-card__states" aria-label="États de la console">
+                                        {% for etat in console.etats %}
+                                            <span class="console-card__state">{{ etat.libelleEtat }}</span>
+                                        {% else %}
+                                            <span class="console-card__state console-card__state--empty">État non renseigné</span>
+                                        {% endfor %}
+                                    </div>
                                 </div>
-                                <div class="console-card__states" aria-label="États de la console">
-                                    {% for etat in console.etats %}
-                                        <span class="console-card__state">{{ etat.libelleEtat }}</span>
-                                    {% else %}
-                                        <span class="console-card__state console-card__state--empty">État non renseigné</span>
-                                    {% endfor %}
-                                </div>
-                            </div>
+                            </a>
                         </article>
                     {% endfor %}
                 </div>

@@ -31,6 +31,22 @@ final class ConsoleController extends AbstractController
         ]);
     }
 
+    #[Route('/console/details/{id}', name: 'app_console_show', requirements: ['id' => '\d+'])]
+    #[IsGranted('ROLE_USER')]
+    public function detail(ConsoleRepository $consoleRepository, #[CurrentUser] User $user, int $id): Response
+    {
+        $console = $consoleRepository->findConsoleByIdForUser($id, $user);
+
+        if ($console === null) {
+            throw $this->createNotFoundException('Console non trouvée ou vous n\'avez pas accès à sa fiche.');
+        }
+
+        return $this->render('console/detail.html.twig', [
+            'console' => $console,
+            'imagePath' => $this->getLocalImagePath($console),
+        ]);
+    }
+
     #[Route('/console/add', name: 'app_console_add')]
     #[IsGranted('ROLE_USER')]
     public function add(EntityManagerInterface $em, #[CurrentUser] User $user, Request $request): Response
@@ -75,5 +91,19 @@ final class ConsoleController extends AbstractController
             'console' => $console,
             'form' => $form,
         ]);
+    }
+
+    private function getLocalImagePath(Console $console): ?string
+    {
+        $imageUrl = $console->getImage()?->getLien();
+        $imageUrlPath = is_string($imageUrl) ? parse_url($imageUrl, PHP_URL_PATH) : null;
+        $filename = is_string($imageUrlPath) ? basename($imageUrlPath) : '';
+        $localPath = 'img/consoles/'.$filename;
+
+        if ($filename === '' || !is_file($this->getParameter('kernel.project_dir').'/public/'.$localPath)) {
+            return null;
+        }
+
+        return $localPath;
     }
 }
