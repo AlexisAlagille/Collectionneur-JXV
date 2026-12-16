@@ -2,11 +2,12 @@
 
 namespace App\Entity;
 
+use App\Repository\ConsoleRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: ConsoleRepository::class)]
 class Console
 {
     #[ORM\Id]

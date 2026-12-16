@@ -39,4 +39,32 @@ class JeuxRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return list<Jeux>
+     */
+    public function findJeuxByUser(User $user): array
+    {
+        return $this->createQueryBuilder('game')
+            ->innerJoin('game.collectionneurs', 'owner')
+            ->andWhere('owner = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findGamesByUserSortedByTime(User $user, ?int $limit = null): array
+    {
+        $queryBuilder = $this->createQueryBuilder('game')
+            ->innerJoin('game.collectionneurs', 'owner')
+            ->andWhere('owner = :user')
+            ->setParameter('user', $user)
+            ->orderBy('game.dateMiseEnCollection', 'DESC');
+
+        if ($limit !== null) {
+            $queryBuilder->setMaxResults($limit);
+        }
+
+        return $queryBuilder->getQuery()->getResult();
+    }
 }
