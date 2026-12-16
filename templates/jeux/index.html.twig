@@ -21,10 +21,10 @@
                     <h1 id="games-collection-title">Collection de jeux</h1>
                     <p class="games-collection__description">Vos jeux classés par plateforme, genre et état.</p>
                 </div>
-                <button class="games-add" type="button" disabled title="L’ajout de jeux n’est pas encore disponible.">
+                <a class="games-add" href="{{ path('app_jeux_add') }}">
                     <span aria-hidden="true">+</span>
                     Ajouter un jeu
-                </button>
+                </a>
             </header>
 
             <div class="games-tools" aria-label="Outils de collection">

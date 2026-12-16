@@ -108,7 +108,7 @@ class JeuxType extends AbstractType
                 ],
             ])
             ->add('imageFile', FileType::class, [
-                'label' => 'Remplacer la jaquette',
+                'label' => 'Jaquette du jeu',
                 'mapped' => false,
                 'required' => false,
                 'constraints' => [
