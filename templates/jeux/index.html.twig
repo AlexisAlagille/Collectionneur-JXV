@@ -87,7 +87,7 @@
                             data-genre="{{ jeu.typeJeu ? jeu.typeJeu.id : '' }}"
                             data-states="{% for etat in jeu.etats %}{% if not loop.first %},{% endif %}{{ etat.id }}{% endfor %}"
                             data-added="{{ jeu.dateMiseEnCollection ? jeu.dateMiseEnCollection|date('Y') : '' }}"
-                            data-release="{{ jeu.dateSortie ? jeu.dateSortie|date('Y') : '' }}"
+                            data-release="{{ jeu.anneeSortie is not null ? '%04d'|format(jeu.anneeSortie) : '' }}"
                         >
                             <a class="game-card__link" href="{{ path('app_jeux_show', { id: jeu.id }) }}" aria-label="Voir les détails de {{ jeu.titre }}">
                                 <div class="game-card__visual">
@@ -128,8 +128,8 @@
                                     </p>
                                     <h2 class="game-card__name">{{ jeu.titre|default('Jeu sans titre') }}</h2>
                                     <div class="game-card__metadata">
-                                        {% if jeu.dateSortie %}
-                                            <span>Sortie : {{ jeu.dateSortie|date('Y') }}</span>
+                                        {% if jeu.anneeSortie is not null %}
+                                            <span>Sortie : {{ '%04d'|format(jeu.anneeSortie) }}</span>
                                         {% endif %}
                                         <span>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}</span>
                                         <span class="game-card__condition">

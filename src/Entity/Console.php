@@ -24,8 +24,8 @@ class Console
     #[ORM\Column]
     private ?\DateTimeImmutable $dateMiseEnCollection = null;
 
-    #[ORM\Column(type: 'date_immutable', nullable: true)]
-    private ?\DateTimeImmutable $dateSortie = null;
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    private ?int $anneeSortie = null;
 
     #[ORM\ManyToOne(targetEntity: Fabricant::class, inversedBy: 'consoles')]
     #[ORM\JoinColumn(name: 'fabricant_id', referencedColumnName: 'idFabricant', nullable: false)]
@@ -106,14 +106,14 @@ class Console
         return $this;
     }
 
-    public function getDateSortie(): ?\DateTimeImmutable
+    public function getAnneeSortie(): ?int
     {
-        return $this->dateSortie;
+        return $this->anneeSortie;
     }
 
-    public function setDateSortie(?\DateTimeImmutable $dateSortie): static
+    public function setAnneeSortie(?int $anneeSortie): static
     {
-        $this->dateSortie = $dateSortie;
+        $this->anneeSortie = $anneeSortie;
 
         return $this;
     }

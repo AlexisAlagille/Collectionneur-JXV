@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ console.nomConsole }} | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/console.css') }}">
+{% endblock %}
+
+{% block body %}
+    <section class="console-detail-page" aria-labelledby="console-detail-title">
+        <div class="console-detail-page__inner">
+            <a class="console-detail-back" href="{{ path('app_console') }}">← Retour à la collection</a>
+
+            <header class="console-detail-heading">
+                <div>
+                    <p class="console-collection__eyebrow">Collection de consoles</p>
+                    <h1 id="console-detail-title">{{ console.nomConsole }}</h1>
+                    <p>{{ console.typeConsole|default('Type non renseigné') }} · {{ console.fabricant ? console.fabricant.nomFabricant : 'Fabricant non renseigné' }}</p>
+                </div>
+            </header>
+
+            <div class="console-detail-layout">
+                <figure class="console-detail-art">
+                    <div class="console-detail-art__visual">
+                        {% if imagePath %}
+                            <img class="console-detail-art__image" src="{{ asset(imagePath) }}" alt="{{ console.nomConsole }}">
+                        {% else %}
+                            <div class="console-detail-art__placeholder" role="img" aria-label="Image non renseignée">
+                                <svg viewBox="0 0 180 100" aria-hidden="true">
+                                    <path d="M37 27h106c12 0 20 7 23 19l7 27c2 8-7 14-14 9l-19-14H40L21 82c-7 5-16-1-14-9l7-27c3-12 11-19 23-19Z"></path>
+                                    <path d="M44 48h30m-15-15v30m52-17h1m17 10h1"></path>
+                                </svg>
+                            </div>
+                        {% endif %}
+                        <span class="console-detail-art__year">
+                            {% if console.dateMiseEnCollection %}
+                                Ajoutée en {{ console.dateMiseEnCollection|date('Y') }}
+                            {% else %}
+                                Date non renseignée
+                            {% endif %}
+                        </span>
+                        <span class="console-detail-art__category">Matériel</span>
+                    </div>
+                    <figcaption>{% if imagePath %}Image de la collection{% else %}Illustration de catalogue{% endif %}</figcaption>
+                </figure>
+
+                <section class="console-detail-card" aria-labelledby="console-detail-info-title">
+                    <h2 id="console-detail-info-title">Détails de la pièce</h2>
+                    <dl class="console-detail-list">
+                        <div>
+                            <dt>Fabricant</dt>
+                            <dd>{{ console.fabricant ? console.fabricant.nomFabricant : 'Non renseigné' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Sortie initiale</dt>
+                            <dd>{{ console.anneeSortie is not null ? '%04d'|format(console.anneeSortie) : 'Non renseignée' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Type</dt>
+                            <dd>{{ console.typeConsole|default('Non renseigné') }}</dd>
+                        </div>
+                        <div>
+                            <dt>États</dt>
+                            <dd class="console-detail-states">
+                                {% for etat in console.etats %}
+                                    <span>{{ etat.libelleEtat }}</span>
+                                {% else %}
+                                    Non renseignés
+                                {% endfor %}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Ajoutée à la collection</dt>
+                            <dd>{{ console.dateMiseEnCollection ? console.dateMiseEnCollection|date('Y') : 'Non renseignée' }}</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+        </div>
+    </section>
+{% endblock %}

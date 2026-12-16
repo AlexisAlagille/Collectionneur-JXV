@@ -56,7 +56,7 @@ class ConsoleType extends AbstractType
                 'required' => false,
                 'constraints' => [
                     new Regex(
-                        pattern: '/^(?:[0-9]{4})$/',
+                        pattern: '/^(?!0000$)[0-9]{4}$/',
                         message: 'Veuillez saisir une année sur quatre chiffres.',
                     ),
                 ],

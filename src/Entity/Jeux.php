@@ -27,8 +27,8 @@ class Jeux
     #[ORM\Column]
     private ?\DateTimeImmutable $dateMiseEnCollection = null;
 
-    #[ORM\Column(type: 'date_immutable', nullable: true)]
-    private ?\DateTimeImmutable $dateSortie = null;
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    private ?int $anneeSortie = null;
 
     #[ORM\ManyToOne(targetEntity: TypeJeu::class, inversedBy: 'jeux')]
     #[ORM\JoinColumn(name: 'type_jeu_id', referencedColumnName: 'idType', nullable: false)]
@@ -130,14 +130,14 @@ class Jeux
         return $this;
     }
 
-    public function getDateSortie(): ?\DateTimeImmutable
+    public function getAnneeSortie(): ?int
     {
-        return $this->dateSortie;
+        return $this->anneeSortie;
     }
 
-    public function setDateSortie(?\DateTimeImmutable $dateSortie): static
+    public function setAnneeSortie(?int $anneeSortie): static
     {
-        $this->dateSortie = $dateSortie;
+        $this->anneeSortie = $anneeSortie;
 
         return $this;
     }

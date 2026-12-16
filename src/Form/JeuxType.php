@@ -97,12 +97,12 @@ class JeuxType extends AbstractType
                 'label' => 'Année de sortie',
                 'mapped' => false,
                 'required' => false,
-                'data' => $options['data'] instanceof Jeux && $options['data']->getDateSortie() !== null
-                    ? $options['data']->getDateSortie()->format('Y')
+                'data' => $options['data'] instanceof Jeux && $options['data']->getAnneeSortie() !== null
+                    ? sprintf('%04d', $options['data']->getAnneeSortie())
                     : '',
                 'constraints' => [
                     new Regex(
-                        pattern: '/^[0-9]{4}$/',
+                        pattern: '/^(?!0000$)[0-9]{4}$/',
                         message: 'Veuillez saisir une année sur quatre chiffres.',
                     ),
                 ],

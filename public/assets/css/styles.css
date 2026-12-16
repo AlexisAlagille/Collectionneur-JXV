@@ -499,6 +499,10 @@ footer span {
     color: #d3ff58;
 }
 
+.site-header .primary-links a[aria-current="page"] {
+    color: #d3ff58;
+}
+
 .site-header .nav-spacer {
     flex: 1;
 }

@@ -92,8 +92,8 @@
                                 </p>
                                 <h3>{{ game.titre }}</h3>
                                 <div class="meta">
-                                    {% if game.dateSortie %}
-                                        <span>Sortie : {{ game.dateSortie|date('Y') }}</span>
+                                    {% if game.anneeSortie is not null %}
+                                        <span>Sortie : {{ '%04d'|format(game.anneeSortie) }}</span>
                                     {% endif %}
                                     <span>{{ game.typeJeu.nomType|default('Genre non renseigné') }}</span>
                                     <span>

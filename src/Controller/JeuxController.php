@@ -107,8 +107,8 @@ final class JeuxController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $anneeSortie = $form->get('anneeSortie')->getData();
-            $jeu->setDateSortie($anneeSortie !== null && $anneeSortie !== ''
-                ? new \DateTimeImmutable($anneeSortie.'-01-01')
+            $jeu->setAnneeSortie($anneeSortie !== null && $anneeSortie !== ''
+                ? (int) $anneeSortie
                 : null);
 
             $imageFile = $form->get('imageFile')->getData();

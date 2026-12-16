@@ -62,7 +62,7 @@
                         </div>
                         <div>
                             <dt>Sortie initiale</dt>
-                            <dd>{{ jeu.dateSortie ? jeu.dateSortie|date('Y') : 'Non renseignée' }}</dd>
+                            <dd>{{ jeu.anneeSortie is not null ? '%04d'|format(jeu.anneeSortie) : 'Non renseignée' }}</dd>
                         </div>
                         <div>
                             <dt>Genre</dt>
