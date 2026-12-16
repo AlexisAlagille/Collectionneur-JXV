@@ -1,35 +1,104 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes consoles{% endblock %}
+{% block title %}Collection de consoles | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/console.css') }}">
+{% endblock %}
 
 {% block body %}
+    <section class="console-collection" aria-labelledby="console-collection-title">
+        <div class="console-collection__inner">
+            <header class="console-collection__heading">
+                <div>
+                    <p class="console-collection__eyebrow">Inventaire <span>/</span> 02 matériel</p>
+                    <h1 id="console-collection-title">Collection de consoles</h1>
+                    <p class="console-collection__description">Vos machines de salon, portables et pièces rétro.</p>
+                </div>
+                <button class="console-add" type="button" disabled title="L’ajout de consoles n’est pas encore disponible.">
+                    <span aria-hidden="true">+</span>
+                    Ajouter une console
+                </button>
+            </header>
 
+            <div class="console-tools" aria-label="Outils de collection">
+                <label class="console-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    <input type="search" placeholder="Rechercher une console..." aria-label="Rechercher une console">
+                </label>
 
-    <h1>Mes consoles</h1>
+                <div class="console-filters" aria-label="Filtres et tri">
+                    <button class="console-filter" type="button">Fabricant</button>
+                    <button class="console-filter" type="button">Type</button>
+                    <button class="console-filter" type="button">État</button>
+                    <button class="console-filter console-filter--sort" type="button">Trier : derniers ajouts</button>
+                </div>
+            </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Nom</th>
-                <th>Éditeur</th>
-                <th>Ajoutée à la collection</th>
-                <th>Type</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for console in consoles %}
-            <tr>
-                <td>{{ console.nomConsole }}</td>
-                <td>{{ console.editeur.nomEditeur }}</td>
-                <td>{{ console.dateMiseEnCollection|date('d/m/Y') }}</td>
-                <td>{{ console.typeConsole }}</td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">Aucune console trouvée.</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            <p class="console-count">
+                {{ consoles|length }}
+                CONSOLE{% if consoles|length != 1 %}S{% endif %}
+            </p>
 
+            {% if consoles is empty %}
+                <p class="console-empty">Aucune console dans votre collection pour le moment.</p>
+            {% else %}
+                <div class="console-grid">
+                    {% for console in consoles %}
+                        <article class="console-card">
+                            <div class="console-card__visual">
+                                {% if console.image and console.image.lien %}
+                                    {% set imageFilename = console.image.lien|split('/')|last %}
+                                    <img
+                                        class="console-card__image"
+                                        src="{{ asset('img/consoles/' ~ imageFilename) }}"
+                                        alt="{{ console.nomConsole }}"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <div class="console-card__placeholder" role="img" aria-label="Image non renseignée pour {{ console.nomConsole }}">
+                                        <svg viewBox="0 0 180 100" aria-hidden="true">
+                                            <path d="M37 27h106c12 0 20 7 23 19l7 27c2 8-7 14-14 9l-19-14H40L21 82c-7 5-16-1-14-9l7-27c3-12 11-19 23-19Z"></path>
+                                            <path class="console-card__placeholder-detail" d="M44 48h30m-15-15v30m52-17h1m17 10h1"></path>
+                                        </svg>
+                                    </div>
+                                {% endif %}
+                                <span class="console-card__year">
+                                    {% if console.dateMiseEnCollection %}
+                                        Ajoutée en {{ console.dateMiseEnCollection|date('Y') }}
+                                    {% else %}
+                                        Date non renseignée
+                                    {% endif %}
+                                </span>
+                                <span class="console-card__category">Matériel</span>
+                            </div>
+
+                            <div class="console-card__details">
+                                <p class="console-card__manufacturer">
+                                    {{ console.editeur ? console.editeur.nomEditeur : 'Fabricant non renseigné' }}
+                                </p>
+                                <h2 class="console-card__name">{{ console.nomConsole|default('Console sans nom') }}</h2>
+                                <div class="console-card__metadata">
+                                    <span>{{ console.typeConsole|default('Type non renseigné') }}</span>
+                                    <span class="console-card__condition">
+                                        {% if console.etats is not empty %}
+                                            {% for etat in console.etats %}
+                                                {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ etat.libelleEtat }}
+                                            {% endfor %}
+                                        {% else %}
+                                            État non renseigné
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
 {% endblock %}
