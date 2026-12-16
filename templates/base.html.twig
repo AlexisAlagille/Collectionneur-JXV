@@ -27,13 +27,13 @@
                 </a>
                 <div class="primary-links">
                     <a href="{{ path('app_accueil') }}"{% if app.request.attributes.get('_route') == 'app_accueil' %} aria-current="page"{% endif %}>Accueil</a>
-                    <a href="{{ path('app_accueil') }}#derniers-ajouts">Jeux</a>
+                    <a href="{{ path('app_jeux') }}"{% if app.request.attributes.get('_route') == 'app_jeux' %} aria-current="page"{% endif %}>Jeux</a>
                     <a href="{{ path('app_console') }}"{% if app.request.attributes.get('_route') == 'app_console' %} aria-current="page"{% endif %}>Consoles</a>
                 </div>
 
                 <span class="nav-spacer" aria-hidden="true"></span>
 
-                <a class="collection-link" href="{{ path('app_jeux_video') }}">
+                <a class="collection-link" href="{{ path('app_jeux') }}">
                     <span class="collection-dot" aria-hidden="true"></span>
                     <span>MA COLLECTION</span>
                 </a>

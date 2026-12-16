@@ -49,6 +49,16 @@ class JeuxRepository extends ServiceEntityRepository
             ->innerJoin('game.collectionneurs', 'owner')
             ->andWhere('owner = :user')
             ->setParameter('user', $user)
+            ->leftJoin('game.consoles', 'platform')
+            ->addSelect('platform')
+            ->leftJoin('game.typeJeu', 'genre')
+            ->addSelect('genre')
+            ->leftJoin('game.etats', 'state')
+            ->addSelect('state')
+            ->leftJoin('game.image', 'image')
+            ->addSelect('image')
+            ->distinct()
+            ->orderBy('game.dateMiseEnCollection', 'DESC')
             ->getQuery()
             ->getResult();
     }
