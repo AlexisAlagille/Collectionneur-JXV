@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="{{ asset('assets/css/console.css') }}">
 {% endblock %}
 
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/consoles.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
     <section class="console-collection" aria-labelledby="console-collection-title">
         <div class="console-collection__inner">
@@ -28,7 +33,13 @@
                         <circle cx="10.8" cy="10.8" r="6.8"></circle>
                         <path d="m16 16 4.5 4.5"></path>
                     </svg>
-                    <input type="search" placeholder="Rechercher une console..." aria-label="Rechercher une console">
+                    <input 
+                        id="console-name-search"
+                        type="search" 
+                        placeholder="Rechercher une console..." 
+                        aria-label="Rechercher une console"
+                        aria-controls="console-grid"
+                    >
                 </label>
 
                 <div class="console-filters" aria-label="Filtres et tri">
@@ -47,7 +58,7 @@
             {% if consoles is empty %}
                 <p class="console-empty">Aucune console dans votre collection pour le moment.</p>
             {% else %}
-                <div class="console-grid">
+                <div class="console-grid" id="console-grid">
                     {% for console in consoles %}
                         <article class="console-card">
                             <div class="console-card__visual">
