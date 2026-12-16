@@ -43,16 +43,36 @@
                 </label>
 
                 <div class="games-filters" aria-label="Filtres et tri">
-                    <button class="games-filter" type="button">Plateforme</button>
-                    <button class="games-filter" type="button">Genre</button>
-                    <button class="games-filter" type="button">État</button>
-                    <button class="games-filter games-filter--sort" type="button">Trier : derniers ajouts</button>
+                    <select class="games-filter" id="game-platform-filter" aria-label="Filtrer par plateforme">
+                        <option value="">Toutes les plateformes</option>
+                        {% for id, platform in platforms %}
+                            <option value="{{ id }}">{{ platform }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="games-filter" id="game-genre-filter" aria-label="Filtrer par genre">
+                        <option value="">Tous les genres</option>
+                        {% for id, genre in genres %}
+                            <option value="{{ id }}">{{ genre }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="games-filter" id="game-state-filter" aria-label="Filtrer par état">
+                        <option value="">Tous les états</option>
+                        {% for id, state in states %}
+                            <option value="{{ id }}">{{ state }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="games-filter games-filter--sort" id="game-sort" aria-label="Trier les jeux">
+                        <option value="recent">Trier : derniers ajouts</option>
+                        <option value="oldest">Trier : premiers ajouts</option>
+                        <option value="name">Trier : nom A à Z</option>
+                        <option value="release">Trier : sorties récentes</option>
+                    </select>
                 </div>
             </div>
 
-            <p class="games-count">
-                {{ jeux|length }}
-                JEU{% if jeux|length != 1 %}X{% endif %}
+            <p class="games-count" aria-live="polite">
+                <span id="game-count">{{ jeux|length }}</span>
+                <span id="game-count-label">JEU{% if jeux|length != 1 %}X{% endif %}</span>
             </p>
 
             {% if jeux is empty %}
@@ -60,7 +80,15 @@
             {% else %}
                 <div class="games-grid" id="game-grid">
                     {% for jeu in jeux %}
-                        <article class="game-card">
+                        <article
+                            class="game-card"
+                            data-name="{{ jeu.titre|default('') }}"
+                            data-platforms="{% for console in jeu.consoles %}{% if not loop.first %},{% endif %}{{ console.id }}{% endfor %}"
+                            data-genre="{{ jeu.typeJeu ? jeu.typeJeu.id : '' }}"
+                            data-states="{% for etat in jeu.etats %}{% if not loop.first %},{% endif %}{{ etat.id }}{% endfor %}"
+                            data-added="{{ jeu.dateMiseEnCollection ? jeu.dateMiseEnCollection|date('Y-m-d') : '' }}"
+                            data-release="{{ jeu.dateSortie ? jeu.dateSortie|date('Y-m-d') : '' }}"
+                        >
                             <div class="game-card__visual">
                                 {% if jeuImages[jeu.id] is defined %}
                                     <img
@@ -116,7 +144,7 @@
                     {% endfor %}
                 </div>
                 <p class="games-empty" id="game-search-empty" role="status" hidden>
-                    Aucun jeu ne correspond à ce titre.
+                    Aucun jeu ne correspond à ces filtres.
                 </p>
             {% endif %}
         </div>

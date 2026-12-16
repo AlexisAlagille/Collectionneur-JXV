@@ -142,11 +142,14 @@
     display: inline-flex;
     min-height: 40px;
     align-items: center;
-    gap: 10px;
-    padding: 0 12px;
+    padding: 0 32px 0 12px;
     border: 1px solid #303746;
     border-radius: 9px;
-    background: rgb(21 24 33 / 88%);
+    appearance: none;
+    background-color: rgb(21 24 33 / 88%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='m1 2.5 3 3 3-3' fill='none' stroke='%23aeb5c3' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
     color: #e6e7e9;
     font: inherit;
     font-size: 12px;
@@ -168,13 +171,14 @@
     outline-offset: 3px;
 }
 
-.games-filter::after {
-    width: 6px;
-    height: 6px;
-    border-right: 1px solid #aeb5c3;
-    border-bottom: 1px solid #aeb5c3;
-    content: "";
-    transform: translateY(-2px) rotate(45deg);
+.games-filter option {
+    background: #151821;
+    color: #f2f3ef;
+}
+
+.game-card[hidden],
+.games-empty[hidden] {
+    display: none;
 }
 
 .games-count {
@@ -412,7 +416,7 @@
 
     .games-filter {
         min-width: 0;
-        padding-inline: 9px;
+        padding: 0 25px 0 9px;
         font-size: 11px;
     }
 
