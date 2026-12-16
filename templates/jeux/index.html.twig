@@ -99,6 +99,9 @@
                                 </p>
                                 <h2 class="game-card__name">{{ jeu.titre|default('Jeu sans titre') }}</h2>
                                 <div class="game-card__metadata">
+                                    {% if jeu.dateSortie %}
+                                        <span>Sortie : {{ jeu.dateSortie|date('d/m/Y') }}</span>
+                                    {% endif %}
                                     <span>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}</span>
                                     <span class="game-card__condition">
                                         {% for etat in jeu.etats %}

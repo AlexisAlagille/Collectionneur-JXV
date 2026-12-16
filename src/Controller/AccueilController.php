@@ -40,7 +40,7 @@ final class AccueilController extends AbstractController
         }
 
         foreach ($consoles as $console) {
-            $manufacturerId = $console->getEditeur()?->getId();
+            $manufacturerId = $console->getFabricant()?->getId();
 
             if ($manufacturerId !== null) {
                 $manufacturers[$manufacturerId] = true;

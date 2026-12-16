@@ -59,18 +59,18 @@
 
 .console-add {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 52px;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 0 14px;
+    gap: 10px;
+    padding: 0 18px;
     border: 0;
     border-radius: 7px;
     background: #d3ff5a;
     color: #172019;
     font: inherit;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 750;
     opacity: 1;
     box-shadow: 0 7px 22px rgb(211 255 90 / 12%);
@@ -78,7 +78,7 @@
 }
 
 .console-add span {
-    font-size: 17px;
+    font-size: 20px;
     line-height: 1;
 }
 
@@ -143,11 +143,14 @@
     display: inline-flex;
     min-height: 40px;
     align-items: center;
-    gap: 10px;
-    padding: 0 12px;
+    padding: 0 32px 0 12px;
     border: 1px solid #303746;
     border-radius: 9px;
-    background: rgb(21 24 33 / 88%);
+    appearance: none;
+    background-color: rgb(21 24 33 / 88%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='m1 2.5 3 3 3-3' fill='none' stroke='%23aeb5c3' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
     color: #e6e7e9;
     font: inherit;
     font-size: 12px;
@@ -160,7 +163,7 @@
 .console-filter:hover {
     transform: translateY(-1px);
     border-color: #495164;
-    background: #1b202b;
+    background-color: #1b202b;
 }
 
 .console-filter:focus-visible,
@@ -169,13 +172,17 @@
     outline-offset: 3px;
 }
 
-.console-filter::after {
-    width: 6px;
-    height: 6px;
-    border-right: 1px solid #aeb5c3;
-    border-bottom: 1px solid #aeb5c3;
-    content: "";
-    transform: translateY(-2px) rotate(45deg);
+.console-filter option {
+    background: #151821;
+    color: #f2f3ef;
+}
+
+.console-card[hidden] {
+    display: none;
+}
+
+.console-empty[hidden] {
+    display: none;
 }
 
 .console-count {
@@ -396,7 +403,7 @@
 
     .console-filters {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .console-filter {
@@ -429,7 +436,7 @@
 
     .console-filter {
         min-width: 0;
-        padding-inline: 9px;
+        padding: 0 25px 0 9px;
         font-size: 11px;
     }
 

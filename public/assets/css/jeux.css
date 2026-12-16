@@ -59,25 +59,25 @@
 
 .games-add {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 52px;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 0 14px;
+    gap: 10px;
+    padding: 0 18px;
     border: 0;
     border-radius: 7px;
     background: #d3ff5a;
     color: #172019;
     font: inherit;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 750;
     box-shadow: 0 7px 22px rgb(211 255 90 / 12%);
     cursor: not-allowed;
 }
 
 .games-add span {
-    font-size: 17px;
+    font-size: 20px;
     line-height: 1;
 }
 

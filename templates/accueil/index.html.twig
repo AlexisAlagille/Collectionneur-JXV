@@ -15,7 +15,7 @@
                 <h1 id="home-title">Le jeu mérite<br>sa collection.</h1>
                 <p>Répertoriez vos jeux et vos consoles, du premier classique à votre dernière trouvaille.</p>
                 <div class="actions">
-                    <a href="#derniers-ajouts">Explorer mes jeux <span aria-hidden="true">→</span></a>
+                    <a href="{{ path('app_jeux') }}">Explorer mes jeux <span aria-hidden="true">→</span></a>
                     <a href="{{ path('app_console') }}">Voir mes consoles</a>
                 </div>
             </div>
@@ -50,7 +50,6 @@
         <section class="recent" id="derniers-ajouts" aria-labelledby="recent-title">
             <header>
                 <h2 id="recent-title">Derniers ajouts</h2>
-                <a href="#derniers-ajouts">Voir les derniers jeux ajoutés <span aria-hidden="true">→</span></a>
             </header>
 
             {% if lastGames is empty %}
@@ -93,6 +92,9 @@
                                 </p>
                                 <h3>{{ game.titre }}</h3>
                                 <div class="meta">
+                                    {% if game.dateSortie %}
+                                        <span>Sortie : {{ game.dateSortie|date('d/m/Y') }}</span>
+                                    {% endif %}
                                     <span>{{ game.typeJeu.nomType|default('Genre non renseigné') }}</span>
                                     <span>
                                         {% if game.etats is not empty %}
