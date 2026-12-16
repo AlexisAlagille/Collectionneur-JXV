@@ -93,7 +93,7 @@
                                 <h3>{{ game.titre }}</h3>
                                 <div class="meta">
                                     {% if game.dateSortie %}
-                                        <span>Sortie : {{ game.dateSortie|date('d/m/Y') }}</span>
+                                        <span>Sortie : {{ game.dateSortie|date('Y') }}</span>
                                     {% endif %}
                                     <span>{{ game.typeJeu.nomType|default('Genre non renseigné') }}</span>
                                     <span>

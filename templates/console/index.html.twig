@@ -21,10 +21,10 @@
                     <h1 id="console-collection-title">Collection de consoles</h1>
                     <p class="console-collection__description">Vos machines de salon, portables et pièces rétro.</p>
                 </div>
-                <button class="console-add" type="button" disabled title="L’ajout de consoles n’est pas encore disponible.">
+                <a class="console-add" href="{{ path('app_console_add') }}">
                     <span aria-hidden="true">+</span>
                     Ajouter une console
-                </button>
+                </a>
             </header>
 
             <div class="console-tools" aria-label="Outils de collection">
@@ -79,8 +79,8 @@
                             data-name="{{ console.nomConsole|default('') }}"
                             data-manufacturer="{{ console.fabricant ? console.fabricant.id : '' }}"
                             data-type="{{ console.typeConsole|default('') }}"
-                            data-added="{{ console.dateMiseEnCollection ? console.dateMiseEnCollection|date('Y-m-d') : '' }}"
-                            data-release="{{ console.dateSortie ? console.dateSortie|date('Y-m-d') : '' }}"
+                            data-added="{{ console.dateMiseEnCollection ? console.dateMiseEnCollection|date('Y') : '' }}"
+                            data-release="{{ console.dateSortie ? console.dateSortie|date('Y') : '' }}"
                         >
                             <div class="console-card__visual">
                                 {% if console.image and console.image.lien %}
@@ -116,9 +116,16 @@
                                 <h2 class="console-card__name">{{ console.nomConsole|default('Console sans nom') }}</h2>
                                 <div class="console-card__metadata">
                                     {% if console.dateSortie %}
-                                        <span>Sortie : {{ console.dateSortie|date('d/m/Y') }}</span>
+                                        <span>Sortie : {{ console.dateSortie|date('Y') }}</span>
                                     {% endif %}
                                     <span>{{ console.typeConsole|default('Type non renseigné') }}</span>
+                                </div>
+                                <div class="console-card__states" aria-label="États de la console">
+                                    {% for etat in console.etats %}
+                                        <span class="console-card__state">{{ etat.libelleEtat }}</span>
+                                    {% else %}
+                                        <span class="console-card__state console-card__state--empty">État non renseigné</span>
+                                    {% endfor %}
                                 </div>
                             </div>
                         </article>

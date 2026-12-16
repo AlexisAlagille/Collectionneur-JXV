@@ -86,8 +86,8 @@
                             data-platforms="{% for console in jeu.consoles %}{% if not loop.first %},{% endif %}{{ console.id }}{% endfor %}"
                             data-genre="{{ jeu.typeJeu ? jeu.typeJeu.id : '' }}"
                             data-states="{% for etat in jeu.etats %}{% if not loop.first %},{% endif %}{{ etat.id }}{% endfor %}"
-                            data-added="{{ jeu.dateMiseEnCollection ? jeu.dateMiseEnCollection|date('Y-m-d') : '' }}"
-                            data-release="{{ jeu.dateSortie ? jeu.dateSortie|date('Y-m-d') : '' }}"
+                            data-added="{{ jeu.dateMiseEnCollection ? jeu.dateMiseEnCollection|date('Y') : '' }}"
+                            data-release="{{ jeu.dateSortie ? jeu.dateSortie|date('Y') : '' }}"
                         >
                             <div class="game-card__visual">
                                 {% if jeuImages[jeu.id] is defined %}
@@ -128,7 +128,7 @@
                                 <h2 class="game-card__name">{{ jeu.titre|default('Jeu sans titre') }}</h2>
                                 <div class="game-card__metadata">
                                     {% if jeu.dateSortie %}
-                                        <span>Sortie : {{ jeu.dateSortie|date('d/m/Y') }}</span>
+                                        <span>Sortie : {{ jeu.dateSortie|date('Y') }}</span>
                                     {% endif %}
                                     <span>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}</span>
                                     <span class="game-card__condition">

@@ -118,6 +118,7 @@ class Console
         return $this;
     }
 
+
     public function getFabricant(): ?Fabricant
     {
         return $this->fabricant;
