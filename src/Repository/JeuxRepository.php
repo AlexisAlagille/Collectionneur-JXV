@@ -77,4 +77,26 @@ class JeuxRepository extends ServiceEntityRepository
 
         return $queryBuilder->getQuery()->getResult();
     }
+
+    public function findGameById(int $id, User $user): ?Jeux
+    {
+        return $this->createQueryBuilder('game')
+            ->innerJoin('game.collectionneurs', 'owner')
+            ->andWhere('owner = :user')
+            ->setParameter('user', $user)
+            ->andWhere('game.id = :id')
+            ->setParameter('id', $id)
+            ->leftJoin('game.consoles', 'platform')
+            ->addSelect('platform')
+            ->leftJoin('game.typeJeu', 'genre')
+            ->addSelect('genre')
+            ->leftJoin('game.etats', 'state')
+            ->addSelect('state')
+            ->leftJoin('game.image', 'image')
+            ->addSelect('image')
+            ->distinct()
+            ->getQuery()
+            ->getOneOrNullResult();
+
+    }
 }
