@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collection de jeux | ArcadeVault{% endblock %}
+
+{% block body %}
+    <section class="games-page">
+        <div class="games-container">
+            <header class="games-heading">
+                <div>
+                    <h1>Collection de jeux</h1>
+                    <p>Retrouvez vos titres par plateforme, genre et état.</p>
+                </div>
+                <button class="games-add-button" type="button" disabled title="L’ajout de jeux sera bientôt disponible">
+                    <span aria-hidden="true">+</span> Ajouter un jeu
+                </button>
+            </header>
+
+            <div class="games-filters" role="group" aria-label="Recherche et filtres bientôt disponibles">
+                <div class="games-search" aria-hidden="true">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>Rechercher un jeu...</span>
+                </div>
+                <span class="games-filter-control">Plateforme <span aria-hidden="true">▾</span></span>
+                <span class="games-filter-control">Genre <span aria-hidden="true">▾</span></span>
+                <span class="games-filter-control">État <span aria-hidden="true">▾</span></span>
+                <span class="games-filter-control">Trier : derniers ajouts <span aria-hidden="true">▾</span></span>
+            </div>
+
+            <p class="games-count">{{ '%02d'|format(jeux|length) }} JEUX</p>
+
+            {% if not is_authenticated %}
+                <p class="games-empty">Connectez-vous pour afficher votre collection.</p>
+            {% elseif jeux is empty %}
+                <p class="games-empty">
+                    Votre collection ne contient pas encore de jeu.
+                </p>
+            {% else %}
+                <div class="games-grid">
+                    {% for jeu in jeux %}
+                        <article class="game-card">
+                            <div class="game-art">
+                                {% if jeu.image and jeu.image.lien %}
+                                    <img class="game-art-image" src="{{ jeu.image.lien }}" alt="{{ jeu.titre }}" loading="lazy">
+                                {% else %}
+                                    <span class="game-art-mark" aria-hidden="true">
+                                        <svg viewBox="0 0 100 100" fill="none">
+                                            <path d="M25 35h50a13 13 0 0 1 12.5 9.5l5 20A9 9 0 0 1 77 73l-11-9H34l-11 9a9 9 0 0 1-15.5-8.5l5-20A13 13 0 0 1 25 35Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+                                            <path d="M31 45v18m-9-9h18m25-3h.1m12 9h.1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                                        </svg>
+                                    </span>
+                                {% endif %}
+                                <span class="game-year">
+                                    {% if jeu.dateMiseEnCollection %}{{ jeu.dateMiseEnCollection|date('Y') }}{% else %}—{% endif %}
+                                </span>
+                                <span class="game-kind">JEU</span>
+                            </div>
+
+                            <div class="game-card-body">
+                                <p class="game-platform">
+                                    {% for plateforme in jeu.consoles %}
+                                        {% if not loop.first %} · {% endif %}{{ plateforme.nomConsole }}
+                                    {% else %}
+                                        Plateforme non renseignée
+                                    {% endfor %}
+                                </p>
+                                <h2>{{ jeu.titre }}</h2>
+                                <div class="game-details">
+                                    <span>{{ jeu.typeJeu.nomType }}</span>
+                                    {% set etat = jeu.etats|first %}
+                                    <span class="game-state">{{ etat ? etat.libelleEtat : 'État non renseigné' }}</span>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
