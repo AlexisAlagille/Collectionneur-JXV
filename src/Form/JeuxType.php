@@ -7,6 +7,8 @@ use App\Entity\Editeur;
 use App\Entity\Etat;
 use App\Entity\Jeux;
 use App\Entity\TypeJeu;
+use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
@@ -23,8 +25,6 @@ class JeuxType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $jeu = $options['data'];
-
         $builder
             ->add('titre', TextType::class, [
                 'label' => 'Titre du jeu',
@@ -52,12 +52,14 @@ class JeuxType extends AbstractType
             ->add('consoles', EntityType::class, [
                 'label' => 'Plateformes',
                 'class' => Console::class,
-                'choices' => $options['console_choices'],
                 'choice_label' => 'nomConsole',
                 'multiple' => true,
                 'expanded' => true,
                 'by_reference' => false,
                 'required' => false,
+                'query_builder' => static fn (EntityRepository $repository): QueryBuilder => $repository
+                    ->createQueryBuilder('console')
+                    ->orderBy('console.nomConsole', 'ASC'),
             ])
             ->add('etats', EntityType::class, [
                 'label' => 'États',
@@ -66,33 +68,37 @@ class JeuxType extends AbstractType
                 'multiple' => true,
                 'expanded' => true,
                 'by_reference' => false,
+                'query_builder' => static fn (EntityRepository $repository): QueryBuilder => $repository
+                    ->createQueryBuilder('etat')
+                    ->andWhere('LOWER(etat.libelleEtat) != :excludedState')
+                    ->setParameter('excludedState', 'console')
+                    ->orderBy('etat.libelleEtat', 'ASC'),
             ])
-            ->add('prixBrocante', NumberType::class, [
-                'label' => 'Prix en brocante (€)',
+        ;
+
+        foreach ([
+            'prixBrocante' => 'Prix en brocante (€)',
+            'prixMarche' => 'Prix du marché (€)',
+        ] as $field => $label) {
+            $builder->add($field, NumberType::class, [
+                'label' => $label,
                 'input' => 'string',
                 'scale' => 2,
                 'html5' => true,
                 'attr' => ['min' => '0', 'step' => '0.01'],
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir le prix en brocante.'),
+                    new NotBlank(message: 'Veuillez saisir un prix.'),
                 ],
-            ])
-            ->add('prixMarche', NumberType::class, [
-                'label' => 'Prix du marché (€)',
-                'input' => 'string',
-                'scale' => 2,
-                'html5' => true,
-                'attr' => ['min' => '0', 'step' => '0.01'],
-                'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir le prix du marché.'),
-                ],
-            ])
+            ]);
+        }
+
+        $builder
             ->add('anneeSortie', TextType::class, [
                 'label' => 'Année de sortie',
                 'mapped' => false,
                 'required' => false,
-                'data' => $jeu instanceof Jeux && $jeu->getDateSortie() !== null
-                    ? $jeu->getDateSortie()->format('Y')
+                'data' => $options['data'] instanceof Jeux && $options['data']->getDateSortie() !== null
+                    ? $options['data']->getDateSortie()->format('Y')
                     : '',
                 'constraints' => [
                     new Regex(
@@ -121,8 +127,6 @@ class JeuxType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Jeux::class,
-            'console_choices' => [],
         ]);
-        $resolver->setAllowedTypes('console_choices', 'array');
     }
 }

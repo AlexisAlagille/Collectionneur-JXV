@@ -89,58 +89,60 @@
                             data-added="{{ jeu.dateMiseEnCollection ? jeu.dateMiseEnCollection|date('Y') : '' }}"
                             data-release="{{ jeu.dateSortie ? jeu.dateSortie|date('Y') : '' }}"
                         >
-                            <div class="game-card__visual">
-                                {% if jeuImages[jeu.id] is defined %}
-                                    <img
-                                        class="game-card__image"
-                                        src="{{ asset(jeuImages[jeu.id]) }}"
-                                        alt="Jaquette de {{ jeu.titre }}"
-                                        loading="lazy"
-                                    >
-                                {% else %}
-                                    <div class="game-card__placeholder" role="img" aria-label="Jaquette non disponible pour {{ jeu.titre }}">
-                                        <svg viewBox="0 0 180 250" aria-hidden="true">
-                                            <path d="M32 13h99l17 18v206H32z"></path>
-                                            <path class="game-card__placeholder-detail" d="M47 48h86v67H47z"></path>
-                                            <path d="m62 101 19-25 16 16 12-14 16 23H62Z"></path>
-                                            <path class="game-card__placeholder-detail" d="M52 139h75m-75 13h59m-59 13h67"></path>
-                                        </svg>
-                                    </div>
-                                {% endif %}
-                                <span class="game-card__year">
-                                    {% if jeu.dateMiseEnCollection %}
-                                        Ajouté en {{ jeu.dateMiseEnCollection|date('Y') }}
+                            <a class="game-card__link" href="{{ path('app_jeux_show', { id: jeu.id }) }}" aria-label="Voir les détails de {{ jeu.titre }}">
+                                <div class="game-card__visual">
+                                    {% if jeuImages[jeu.id] is defined %}
+                                        <img
+                                            class="game-card__image"
+                                            src="{{ asset(jeuImages[jeu.id]) }}"
+                                            alt="Jaquette de {{ jeu.titre }}"
+                                            loading="lazy"
+                                        >
                                     {% else %}
-                                        Date non renseignée
+                                        <div class="game-card__placeholder" role="img" aria-label="Jaquette non disponible pour {{ jeu.titre }}">
+                                            <svg viewBox="0 0 180 250" aria-hidden="true">
+                                                <path d="M32 13h99l17 18v206H32z"></path>
+                                                <path class="game-card__placeholder-detail" d="M47 48h86v67H47z"></path>
+                                                <path d="m62 101 19-25 16 16 12-14 16 23H62Z"></path>
+                                                <path class="game-card__placeholder-detail" d="M52 139h75m-75 13h59m-59 13h67"></path>
+                                            </svg>
+                                        </div>
                                     {% endif %}
-                                </span>
-                                <span class="game-card__category">Jeu</span>
-                            </div>
-
-                            <div class="game-card__details">
-                                <p class="game-card__platform">
-                                    {% for console in jeu.consoles %}
-                                        {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ console.nomConsole }}
-                                    {% else %}
-                                        Plateforme non renseignée
-                                    {% endfor %}
-                                </p>
-                                <h2 class="game-card__name">{{ jeu.titre|default('Jeu sans titre') }}</h2>
-                                <div class="game-card__metadata">
-                                    {% if jeu.dateSortie %}
-                                        <span>Sortie : {{ jeu.dateSortie|date('Y') }}</span>
-                                    {% endif %}
-                                    <span>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}</span>
-                                    <span class="game-card__condition">
-                                        {% for etat in jeu.etats %}
-                                            {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ etat.libelleEtat }}
+                                    <span class="game-card__year">
+                                        {% if jeu.dateMiseEnCollection %}
+                                            Ajouté en {{ jeu.dateMiseEnCollection|date('Y') }}
                                         {% else %}
-                                            État non renseigné
-                                        {% endfor %}
+                                            Date non renseignée
+                                        {% endif %}
                                     </span>
+                                    <span class="game-card__category">Jeu</span>
                                 </div>
-                                <a class="game-card__edit" href="{{ path('app_jeux_edit', { id: jeu.id }) }}">Modifier</a>
-                            </div>
+
+                                <div class="game-card__details">
+                                    <p class="game-card__platform">
+                                        {% for console in jeu.consoles %}
+                                            {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ console.nomConsole }}
+                                        {% else %}
+                                            Plateforme non renseignée
+                                        {% endfor %}
+                                    </p>
+                                    <h2 class="game-card__name">{{ jeu.titre|default('Jeu sans titre') }}</h2>
+                                    <div class="game-card__metadata">
+                                        {% if jeu.dateSortie %}
+                                            <span>Sortie : {{ jeu.dateSortie|date('Y') }}</span>
+                                        {% endif %}
+                                        <span>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}</span>
+                                        <span class="game-card__condition">
+                                            {% for etat in jeu.etats %}
+                                                {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ etat.libelleEtat }}
+                                            {% else %}
+                                                État non renseigné
+                                            {% endfor %}
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="game-card__edit" href="{{ path('app_jeux_edit', { id: jeu.id }) }}">Modifier</a>
                         </article>
                     {% endfor %}
                 </div>

@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ jeu.titre }} | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/jeux.css') }}">
+{% endblock %}
+
+{% block body %}
+    <section class="game-detail-page" aria-labelledby="game-detail-title">
+        <div class="game-detail-page__inner">
+            <a class="game-detail-back" href="{{ path('app_jeux') }}">← Retour à la collection</a>
+
+            <header class="game-detail-heading">
+                <div>
+                    <p class="games-collection__eyebrow">Collection de jeux</p>
+                    <h1 id="game-detail-title">{{ jeu.titre }}</h1>
+                    <p>
+                        {{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}
+                        {% if jeu.consoles is not empty %}
+                            · {% for console in jeu.consoles %}{% if not loop.first %}, {% endif %}{{ console.nomConsole }}{% endfor %}
+                        {% endif %}
+                    </p>
+                </div>
+                <a class="game-detail-edit" href="{{ path('app_jeux_edit', { id: jeu.id }) }}">Modifier <span aria-hidden="true">→</span></a>
+            </header>
+
+            <div class="game-detail-layout">
+                <figure class="game-detail-art">
+                    <div class="game-detail-art__visual">
+                        {% if imagePath %}
+                            <img class="game-detail-art__image" src="{{ asset(imagePath) }}" alt="Jaquette de {{ jeu.titre }}">
+                        {% else %}
+                            <div class="game-detail-art__placeholder" role="img" aria-label="Jaquette non renseignée">
+                                <svg viewBox="0 0 180 250" aria-hidden="true">
+                                    <path d="M32 13h99l17 18v206H32z"></path>
+                                    <path class="game-detail-art__placeholder-detail" d="M47 48h86v67H47z"></path>
+                                    <path d="m62 101 19-25 16 16 12-14 16 23H62Z"></path>
+                                    <path class="game-detail-art__placeholder-detail" d="M52 139h75m-75 13h59m-59 13h67"></path>
+                                </svg>
+                            </div>
+                        {% endif %}
+                        <span class="game-detail-art__year">
+                            {% if jeu.dateMiseEnCollection %}
+                                Ajouté en {{ jeu.dateMiseEnCollection|date('Y') }}
+                            {% else %}
+                                Date non renseignée
+                            {% endif %}
+                        </span>
+                        <span class="game-detail-art__category">Jeu</span>
+                    </div>
+                    <figcaption>Jaquette de la collection</figcaption>
+                </figure>
+
+                <section class="game-detail-card" aria-labelledby="game-detail-info-title">
+                    <h2 id="game-detail-info-title">Détails du jeu</h2>
+                    <dl class="game-detail-list">
+                        <div>
+                            <dt>Éditeur</dt>
+                            <dd>{{ jeu.editeur ? jeu.editeur.nomEditeur : 'Non renseigné' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Sortie initiale</dt>
+                            <dd>{{ jeu.dateSortie ? jeu.dateSortie|date('Y') : 'Non renseignée' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Genre</dt>
+                            <dd>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Non renseigné' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Plateformes</dt>
+                            <dd>
+                                {% for console in jeu.consoles %}
+                                    {% if not loop.first %}, {% endif %}{{ console.nomConsole }}
+                                {% else %}
+                                    Non renseignées
+                                {% endfor %}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>États</dt>
+                            <dd class="game-detail-states">
+                                {% for etat in jeu.etats %}
+                                    <span>{{ etat.libelleEtat }}</span>
+                                {% else %}
+                                    Non renseignés
+                                {% endfor %}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Prix en brocante</dt>
+                            <dd>{{ jeu.prixBrocante|number_format(2, ',', ' ') }} €</dd>
+                        </div>
+                        <div>
+                            <dt>Prix du marché</dt>
+                            <dd>{{ jeu.prixMarche|number_format(2, ',', ' ') }} €</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Entity\Image;
-use App\Repository\ConsoleRepository;
+use App\Entity\Jeux;
 use App\Repository\JeuxRepository;
 use App\Form\JeuxType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -28,11 +28,6 @@ final class JeuxController extends AbstractController
         $states = [];
 
         foreach ($jeux as $jeu) {
-            $imageUrl = $jeu->getImage()?->getLien();
-            $imagePath = is_string($imageUrl) ? parse_url($imageUrl, PHP_URL_PATH) : null;
-            $imageFilename = is_string($imagePath) ? basename($imagePath) : '';
-            $localImagePath = 'img/jeux/'.$imageFilename;
-
             foreach ($jeu->getConsoles() as $console) {
                 if ($console->getId() !== null) {
                     $platforms[$console->getId()] = $console->getNomConsole();
@@ -50,11 +45,8 @@ final class JeuxController extends AbstractController
                 }
             }
 
-            if (
-                $jeu->getId() !== null
-                && $imageFilename !== ''
-                && is_file($this->getParameter('kernel.project_dir').'/public/'.$localImagePath)
-            ) {
+            $localImagePath = $this->getLocalImagePath($jeu);
+            if ($jeu->getId() !== null && $localImagePath !== null) {
                 $jeuImages[$jeu->getId()] = $localImagePath;
             }
         }
@@ -73,12 +65,27 @@ final class JeuxController extends AbstractController
         ]);
     }
 
+    #[Route('/jeux/details/{id}', name: 'app_jeux_show', requirements: ['id' => '\d+'])]
+    #[IsGranted('ROLE_USER')]
+    public function detail(#[CurrentUser] User $user, JeuxRepository $jeuxRepository, int $id): Response
+    {
+        $jeu = $jeuxRepository->findGameById($id, $user);
+
+        if (!$jeu) {
+            throw $this->createNotFoundException('Jeu non trouvé ou vous n\'avez pas accès à sa fiche.');
+        }
+
+        return $this->render('jeux/detail.html.twig', [
+            'jeu' => $jeu,
+            'imagePath' => $this->getLocalImagePath($jeu),
+        ]);
+    }
+
     #[Route('/jeux/edit/{id}', name: 'app_jeux_edit')]
     #[IsGranted('ROLE_USER')]
     public function edit(
         #[CurrentUser] User $user,
         JeuxRepository $jeuxRepository,
-        ConsoleRepository $consoleRepository,
         EntityManagerInterface $entityManager,
         int $id,
         Request $request,
@@ -89,9 +96,13 @@ final class JeuxController extends AbstractController
             throw $this->createNotFoundException('Jeu non trouvé ou vous n\'avez pas la permission de le modifier.');
         }
 
-        $form = $this->createForm(JeuxType::class, $jeu, [
-            'console_choices' => $consoleRepository->findAll(),
-        ]);
+        foreach ($jeu->getEtats()->toArray() as $etat) {
+            if (strcasecmp((string) $etat->getLibelleEtat(), 'console') === 0) {
+                $jeu->removeEtat($etat);
+            }
+        }
+
+        $form = $this->createForm(JeuxType::class, $jeu);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -121,5 +132,19 @@ final class JeuxController extends AbstractController
             'jeu' => $jeu,
             'form' => $form,
         ]);
+    }
+
+    private function getLocalImagePath(Jeux $jeu): ?string
+    {
+        $imageUrl = $jeu->getImage()?->getLien();
+        $imageUrlPath = is_string($imageUrl) ? parse_url($imageUrl, PHP_URL_PATH) : null;
+        $filename = is_string($imageUrlPath) ? basename($imageUrlPath) : '';
+        $localPath = 'img/jeux/'.$filename;
+
+        if ($filename === '' || !is_file($this->getParameter('kernel.project_dir').'/public/'.$localPath)) {
+            return null;
+        }
+
+        return $localPath;
     }
 }
