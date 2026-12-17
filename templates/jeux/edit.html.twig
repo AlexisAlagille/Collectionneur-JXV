@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="{{ asset('assets/css/jeux.css') }}">
 {% endblock %}
 
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/game-image-upload.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
     <section class="game-edit-page" aria-labelledby="game-edit-title">
         <div class="game-edit-page__inner">
@@ -86,10 +91,20 @@
                     {% else %}
                         <p class="game-edit-image-empty">Aucune jaquette enregistrée.</p>
                     {% endif %}
-                    {{ form_label(form.imageFile) }}
-                    {{ form_widget(form.imageFile, { attr: { accept: 'image/jpeg,image/png,image/webp' } }) }}
+
+                    <p class="game-image-intro">Remplacez la jaquette de votre jeu.</p>
+                    {% set imageInputId = form.imageFile.vars.id %}
+                    <label class="game-image-upload" for="{{ imageInputId }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5h14V14"></path>
+                        </svg>
+                        <strong>Déposer une image ici</strong>
+                        <span class="game-image-upload__status" role="status">JPG, PNG ou WebP · 5 Mo max.</span>
+                    </label>
+                    {{ form_widget(form.imageFile, { attr: { id: imageInputId, class: 'game-image-input', accept: 'image/jpeg,image/png,image/webp' } }) }}
                     {{ form_errors(form.imageFile) }}
-                    <p class="game-edit-image-help">JPG, PNG ou WebP · 5 Mo maximum. L’image actuelle est conservée si aucun fichier n’est choisi.</p>
+                    <label class="game-image-browse" for="{{ imageInputId }}">Parcourir</label>
+                    <p class="game-edit-image-help">L’image actuelle est conservée si aucun fichier n’est choisi.</p>
                 </aside>
             {{ form_end(form) }}
         </div>

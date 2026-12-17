@@ -81,6 +81,51 @@ final class JeuxController extends AbstractController
         ]);
     }
 
+    #[Route('/jeux/add', name: 'app_jeux_add')]
+    #[IsGranted('ROLE_USER')]
+    public function add(
+        EntityManagerInterface $entityManager,
+        #[CurrentUser] User $user,
+        Request $request,
+    ): Response {
+        $jeu = new Jeux();
+        $form = $this->createForm(JeuxType::class, $jeu);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $jeu->setDateMiseEnCollection(new \DateTimeImmutable());
+
+            $anneeSortie = $form->get('anneeSortie')->getData();
+            if ($anneeSortie !== null && $anneeSortie !== '') {
+                $jeu->setAnneeSortie((int) $anneeSortie);
+            }
+
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile !== null) {
+                $extension = $imageFile->guessExtension();
+                $filename = bin2hex(random_bytes(16)).'.'.$imageFile->guessExtension();
+                $imageFile->move($this->getParameter('kernel.project_dir').'/public/img/jeux', $filename);
+
+                $image = new Image();
+                $image->setLien('/img/jeux/'.$filename);
+                $entityManager->persist($image);
+                $jeu->setImage($image);
+            }
+
+            $jeu->addCollectionneur($user);
+            $entityManager->persist($jeu);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Le jeu a été ajouté à votre collection.');
+            return $this->redirectToRoute('app_jeux');
+        }
+
+        return $this->render('jeux/add.html.twig', [
+            'jeu' => $jeu,
+            'form' => $form,
+        ]);
+    }
+
     #[Route('/jeux/edit/{id}', name: 'app_jeux_edit')]
     #[IsGranted('ROLE_USER')]
     public function edit(
