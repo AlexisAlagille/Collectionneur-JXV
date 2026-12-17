@@ -1,0 +1,349 @@
+.game-edit-page {
+    min-height: calc(100vh - 90px);
+    padding: 42px 24px 64px;
+    background: #0c0f15;
+    color: #f2f3ef;
+}
+
+.game-edit-page__inner {
+    width: min(1050px, 100%);
+    margin: 0 auto;
+}
+
+.game-edit-back {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #aeb5c3;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.game-edit-back:hover {
+    color: #d3ff5a;
+}
+
+.game-edit-heading {
+    margin-bottom: 24px;
+}
+
+.game-edit-heading .games-collection__eyebrow {
+    margin-bottom: 10px;
+}
+
+.game-edit-heading h1 {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 42px);
+    letter-spacing: -0.045em;
+}
+
+.game-edit-heading > p:last-child {
+    margin: 8px 0 0;
+    color: #9299a8;
+    font-size: 14px;
+}
+
+.game-edit-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(230px, .9fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.game-edit-card,
+.game-edit-image-card {
+    padding: 20px;
+    border: 1px solid #2b3342;
+    border-radius: 12px;
+    background: #151922;
+}
+
+.game-edit-card h2,
+.game-edit-image-card h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.game-image-intro {
+    margin: 14px 0 12px;
+    color: #9299a8;
+    font-size: 12px;
+}
+
+.game-image-upload {
+    display: grid;
+    min-height: 135px;
+    place-items: center;
+    align-content: center;
+    gap: 7px;
+    border: 1px dashed #303746;
+    border-radius: 8px;
+    background: #11141b;
+    text-align: center;
+    cursor: pointer;
+}
+
+.game-image-upload svg {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 3px;
+    fill: none;
+    stroke: #d3ff5a;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.game-image-upload strong {
+    color: #f1f2f4;
+    font-size: 12px;
+}
+
+.game-image-upload span {
+    overflow: hidden;
+    max-width: 100%;
+    color: #777f8f;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.game-image-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.game-image-browse {
+    display: flex;
+    width: 100%;
+    height: 39px;
+    margin-top: 12px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    background: #303746;
+    color: #e7e8eb;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.game-image-browse:hover {
+    background: #3a4354;
+}
+
+.game-edit-intro {
+    margin: 10px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #303746;
+    color: #9299a8;
+    font-size: 12px;
+}
+
+.game-edit-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 14px;
+}
+
+.game-edit-field {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+}
+
+.game-edit-field--full {
+    grid-column: 1 / -1;
+}
+
+.game-edit-field > label,
+.game-edit-image-card > label {
+    color: #f0f1f3;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.game-edit-field > label.game-edit-required::after {
+    color: #d3ff5a;
+    content: " *";
+}
+
+.game-edit-field input:not([type="checkbox"]),
+.game-edit-field select,
+.game-edit-image-card input[type="file"] {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #303746;
+    border-radius: 7px;
+    outline: none;
+    background: #10131a;
+    color: #f1f2f4;
+    font: inherit;
+    font-size: 13px;
+}
+
+.game-edit-field input:focus,
+.game-edit-field select:focus,
+.game-edit-image-card input:focus {
+    border-color: #d3ff5a;
+    box-shadow: 0 0 0 3px rgb(211 255 90 / 10%);
+}
+
+.game-edit-options {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.game-edit-options input[type="checkbox"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.game-edit-options label {
+    position: relative;
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 8px 10px 8px 32px;
+    border: 1px solid #303746;
+    border-radius: 7px;
+    color: #cbd0da;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.game-edit-options label::before {
+    position: absolute;
+    left: 10px;
+    width: 13px;
+    height: 13px;
+    border: 1px solid #596173;
+    border-radius: 4px;
+    content: "";
+}
+
+.game-edit-options input:checked + label {
+    border-color: rgb(211 255 90 / 55%);
+    background: rgb(211 255 90 / 7%);
+    color: #f2f3ef;
+}
+
+.game-edit-options input:checked + label::before {
+    border-color: #d3ff5a;
+    background: #d3ff5a;
+}
+
+.game-edit-options input:focus-visible + label {
+    outline: 2px solid #d3ff5a;
+    outline-offset: 2px;
+}
+
+.game-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #303746;
+}
+
+.game-edit-cancel,
+.game-edit-submit {
+    display: inline-flex;
+    min-height: 39px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.game-edit-cancel {
+    border: 1px solid #303746;
+    color: #f1f2f4;
+}
+
+.game-edit-submit {
+    border: 0;
+    background: #d3ff5a;
+    color: #171b10;
+}
+
+.game-edit-image {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 14px 0;
+    border-radius: 7px;
+    background: #10131a;
+    object-fit: contain;
+}
+
+.game-edit-image-empty {
+    display: grid;
+    min-height: 120px;
+    place-items: center;
+    margin: 14px 0;
+    border: 1px dashed #303746;
+    border-radius: 7px;
+    color: #9299a8;
+    font-size: 12px;
+}
+
+.game-edit-image-help {
+    margin: 10px 0 0;
+    color: #9299a8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.game-edit-back:focus-visible,
+.game-edit-cancel:focus-visible,
+.game-edit-submit:focus-visible,
+.game-image-browse:focus-visible,
+.game-image-upload:focus-within {
+    outline: 2px solid #d3ff5a;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .game-edit-page {
+        padding: 30px 16px 48px;
+    }
+
+    .game-edit-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .game-edit-image-card {
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .game-edit-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .game-edit-field--full {
+        grid-column: auto;
+    }
+}
