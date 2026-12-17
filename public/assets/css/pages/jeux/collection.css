@@ -447,17 +447,33 @@
     }
 }
 
-.game-card__edit {
+.game-card__actions {
     display: flex;
-    width: fit-content;
-    margin: 0 17px 15px auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0 17px 15px;
+}
+
+.game-card__edit,
+.game-card__remove {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
     padding: 6px 10px;
     border: 1px solid #303746;
     border-radius: 6px;
+    background: transparent;
     color: #d3ff5a;
+    font: inherit;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
+}
+
+.game-card__remove-form {
+    margin: 0;
 }
 
 .game-card__edit:hover {
@@ -465,7 +481,19 @@
     background: rgb(211 255 90 / 7%);
 }
 
-.game-card__edit:focus-visible {
+.game-card__remove {
+    border-color: #75434b;
+    color: #ff9ca5;
+    cursor: pointer;
+}
+
+.game-card__remove:hover {
+    border-color: #ff9ca5;
+    background: rgb(255 156 165 / 7%);
+}
+
+.game-card__edit:focus-visible,
+.game-card__remove:focus-visible {
     outline: 2px solid #d3ff5a;
     outline-offset: 3px;
 }

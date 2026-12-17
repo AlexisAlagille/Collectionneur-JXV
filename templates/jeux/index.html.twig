@@ -142,7 +142,18 @@
                                     </div>
                                 </div>
                             </a>
-                            <a class="game-card__edit" href="{{ path('app_jeux_edit', { id: jeu.id }) }}">Modifier</a>
+                            <div class="game-card__actions">
+                                <a class="game-card__edit" href="{{ path('app_jeux_edit', { id: jeu.id }) }}">Modifier</a>
+                                <form
+                                    class="game-card__remove-form"
+                                    method="post"
+                                    action="{{ path('app_jeux_remove', { id: jeu.id }) }}"
+                                    onsubmit="return confirm('Retirer ce jeu de votre collection ?');"
+                                >
+                                    <input type="hidden" name="_token" value="{{ csrf_token('remove_game_' ~ jeu.id) }}">
+                                    <button class="game-card__remove" type="submit">Supprimer</button>
+                                </form>
+                            </div>
                         </article>
                     {% endfor %}
                 </div>

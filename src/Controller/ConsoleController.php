@@ -149,6 +149,33 @@ final class ConsoleController extends AbstractController
         ]);
     }
 
+    #[Route('/console/remove/{id}', name: 'app_console_remove', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_USER')]
+    public function remove(
+        ConsoleRepository $consoleRepository,
+        EntityManagerInterface $em,
+        #[CurrentUser] User $user,
+        Request $request,
+        int $id,
+    ): Response {
+        if (!$this->isCsrfTokenValid('remove_console_'.$id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        $console = $consoleRepository->findConsoleByIdForUser($id, $user);
+
+        if ($console === null) {
+            throw $this->createNotFoundException('Console non trouvée dans votre collection.');
+        }
+
+        $user->removeConsole($console);
+        $em->flush();
+
+        $this->addFlash('success', 'La console a été retirée de votre collection.');
+
+        return $this->redirectToRoute('app_console');
+    }
+
     private function getLocalImagePath(Console $console): ?string
     {
         $imageUrl = $console->getImage()?->getLien();
