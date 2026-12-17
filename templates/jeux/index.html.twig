@@ -1,0 +1,155 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collection de jeux | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/pages/jeux/collection.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/jeux.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="games-collection" aria-labelledby="games-collection-title">
+        <div class="games-collection__inner">
+            <header class="games-collection__heading">
+                <div>
+                    <p class="games-collection__eyebrow">Inventaire <span>/</span> Jeux</p>
+                    <h1 id="games-collection-title">Collection de jeux</h1>
+                    <p class="games-collection__description">Vos jeux classés par plateforme, genre et état.</p>
+                </div>
+                <a class="games-add" href="{{ path('app_jeux_add') }}">
+                    <span aria-hidden="true">+</span>
+                    Ajouter un jeu
+                </a>
+            </header>
+
+            <div class="games-tools" aria-label="Outils de collection">
+                <label class="games-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    <input
+                        id="game-title-search"
+                        type="search"
+                        placeholder="Rechercher un jeu..."
+                        aria-label="Rechercher un jeu par son titre"
+                        aria-controls="game-grid"
+                    >
+                </label>
+
+                <div class="games-filters" aria-label="Filtres et tri">
+                    <select class="games-filter" id="game-platform-filter" aria-label="Filtrer par plateforme">
+                        <option value="">Toutes les plateformes</option>
+                        {% for id, platform in platforms %}
+                            <option value="{{ id }}">{{ platform }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="games-filter" id="game-genre-filter" aria-label="Filtrer par genre">
+                        <option value="">Tous les genres</option>
+                        {% for id, genre in genres %}
+                            <option value="{{ id }}">{{ genre }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="games-filter" id="game-state-filter" aria-label="Filtrer par état">
+                        <option value="">Tous les états</option>
+                        {% for id, state in states %}
+                            <option value="{{ id }}">{{ state }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="games-filter games-filter--sort" id="game-sort" aria-label="Trier les jeux">
+                        <option value="recent">Trier : derniers ajouts</option>
+                        <option value="oldest">Trier : premiers ajouts</option>
+                        <option value="name">Trier : nom A à Z</option>
+                        <option value="release">Trier : sorties récentes</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="games-count" aria-live="polite">
+                <span id="game-count">{{ jeux|length }}</span>
+                <span id="game-count-label">JEU{% if jeux|length != 1 %}X{% endif %}</span>
+            </p>
+
+            {% if jeux is empty %}
+                <p class="games-empty">Aucun jeu dans votre collection pour le moment.</p>
+            {% else %}
+                <div class="games-grid" id="game-grid">
+                    {% for jeu in jeux %}
+                        <article
+                            class="game-card"
+                            data-name="{{ jeu.titre|default('') }}"
+                            data-platforms="{% for console in jeu.consoles %}{% if not loop.first %},{% endif %}{{ console.id }}{% endfor %}"
+                            data-genre="{{ jeu.typeJeu ? jeu.typeJeu.id : '' }}"
+                            data-states="{% for etat in jeu.etats %}{% if not loop.first %},{% endif %}{{ etat.id }}{% endfor %}"
+                            data-added="{{ jeu.dateMiseEnCollection ? jeu.dateMiseEnCollection|date('Y') : '' }}"
+                            data-release="{{ jeu.anneeSortie is not null ? '%04d'|format(jeu.anneeSortie) : '' }}"
+                        >
+                            <a class="game-card__link" href="{{ path('app_jeux_show', { id: jeu.id }) }}" aria-label="Voir les détails de {{ jeu.titre }}">
+                                <div class="game-card__visual">
+                                    {% if jeuImages[jeu.id] is defined %}
+                                        <img
+                                            class="game-card__image"
+                                            src="{{ asset(jeuImages[jeu.id]) }}"
+                                            alt="Jaquette de {{ jeu.titre }}"
+                                            loading="lazy"
+                                        >
+                                    {% else %}
+                                        <div class="game-card__placeholder" role="img" aria-label="Jaquette non disponible pour {{ jeu.titre }}">
+                                            <svg viewBox="0 0 180 250" aria-hidden="true">
+                                                <path d="M32 13h99l17 18v206H32z"></path>
+                                                <path class="game-card__placeholder-detail" d="M47 48h86v67H47z"></path>
+                                                <path d="m62 101 19-25 16 16 12-14 16 23H62Z"></path>
+                                                <path class="game-card__placeholder-detail" d="M52 139h75m-75 13h59m-59 13h67"></path>
+                                            </svg>
+                                        </div>
+                                    {% endif %}
+                                    <span class="game-card__year">
+                                        {% if jeu.dateMiseEnCollection %}
+                                            Ajouté en {{ jeu.dateMiseEnCollection|date('Y') }}
+                                        {% else %}
+                                            Date non renseignée
+                                        {% endif %}
+                                    </span>
+                                    <span class="game-card__category">Jeu</span>
+                                </div>
+
+                                <div class="game-card__details">
+                                    <p class="game-card__platform">
+                                        {% for console in jeu.consoles %}
+                                            {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ console.nomConsole }}
+                                        {% else %}
+                                            Plateforme non renseignée
+                                        {% endfor %}
+                                    </p>
+                                    <h2 class="game-card__name">{{ jeu.titre|default('Jeu sans titre') }}</h2>
+                                    <div class="game-card__metadata">
+                                        {% if jeu.anneeSortie is not null %}
+                                            <span>Sortie : {{ '%04d'|format(jeu.anneeSortie) }}</span>
+                                        {% endif %}
+                                        <span>{{ jeu.typeJeu ? jeu.typeJeu.nomType : 'Genre non renseigné' }}</span>
+                                        <span class="game-card__condition">
+                                            {% for etat in jeu.etats %}
+                                                {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ etat.libelleEtat }}
+                                            {% else %}
+                                                État non renseigné
+                                            {% endfor %}
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="game-card__edit" href="{{ path('app_jeux_edit', { id: jeu.id }) }}">Modifier</a>
+                        </article>
+                    {% endfor %}
+                </div>
+                <p class="games-empty" id="game-search-empty" role="status" hidden>
+                    Aucun jeu ne correspond à ces filtres.
+                </p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

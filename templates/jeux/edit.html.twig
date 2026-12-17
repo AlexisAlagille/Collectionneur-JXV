@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ jeu.titre }} | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/pages/jeux/form.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/game-image-upload.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="game-edit-page" aria-labelledby="game-edit-title">
+        <div class="game-edit-page__inner">
+            <a class="game-edit-back" href="{{ path('app_jeux') }}">← Retour à la collection</a>
+            <header class="game-edit-heading">
+                <p class="games-collection__eyebrow">Collection de jeux</p>
+                <h1 id="game-edit-title">Modifier un jeu</h1>
+                <p>Mettez à jour les informations de {{ jeu.titre }}.</p>
+            </header>
+
+            {{ form_start(form, { attr: { class: 'game-edit-layout', enctype: 'multipart/form-data' } }) }}
+                <div class="game-edit-card">
+                    <h2>Informations du jeu</h2>
+                    <p class="game-edit-intro">Les champs marqués d’un astérisque sont obligatoires.</p>
+
+                    <div class="game-edit-fields">
+                        <div class="game-edit-field game-edit-field--full">
+                            {{ form_label(form.titre, null, { label_attr: { class: 'game-edit-required' } }) }}
+                            {{ form_widget(form.titre, { attr: { placeholder: 'Ex. : Super Mario Bros.' } }) }}
+                            {{ form_errors(form.titre) }}
+                        </div>
+
+                        <div class="game-edit-field">
+                            {{ form_label(form.typeJeu, null, { label_attr: { class: 'game-edit-required' } }) }}
+                            {{ form_widget(form.typeJeu) }}
+                            {{ form_errors(form.typeJeu) }}
+                        </div>
+
+                        <div class="game-edit-field">
+                            {{ form_label(form.editeur) }}
+                            {{ form_widget(form.editeur) }}
+                            {{ form_errors(form.editeur) }}
+                        </div>
+
+                        <div class="game-edit-field">
+                            {{ form_label(form.anneeSortie) }}
+                            {{ form_widget(form.anneeSortie, { attr: { inputmode: 'numeric', placeholder: 'AAAA', maxlength: 4 } }) }}
+                            {{ form_errors(form.anneeSortie) }}
+                        </div>
+
+                        <div class="game-edit-field">
+                            {{ form_label(form.prixBrocante, null, { label_attr: { class: 'game-edit-required' } }) }}
+                            {{ form_widget(form.prixBrocante) }}
+                            {{ form_errors(form.prixBrocante) }}
+                        </div>
+
+                        <div class="game-edit-field">
+                            {{ form_label(form.prixMarche, null, { label_attr: { class: 'game-edit-required' } }) }}
+                            {{ form_widget(form.prixMarche) }}
+                            {{ form_errors(form.prixMarche) }}
+                        </div>
+
+                        <div class="game-edit-field game-edit-field--full">
+                            {{ form_label(form.consoles) }}
+                            {{ form_widget(form.consoles, { attr: { class: 'game-edit-options' } }) }}
+                            {{ form_errors(form.consoles) }}
+                        </div>
+
+                        <div class="game-edit-field game-edit-field--full">
+                            {{ form_label(form.etats) }}
+                            {{ form_widget(form.etats, { attr: { class: 'game-edit-options' } }) }}
+                            {{ form_errors(form.etats) }}
+                        </div>
+                    </div>
+
+                    <div class="game-edit-actions">
+                        <a class="game-edit-cancel" href="{{ path('app_jeux') }}">Annuler</a>
+                        <button class="game-edit-submit" type="submit">Enregistrer</button>
+                    </div>
+                </div>
+
+                <aside class="game-edit-image-card" aria-labelledby="game-edit-image-title">
+                    <h2 id="game-edit-image-title">Jaquette</h2>
+                    {% if jeu.image and jeu.image.lien %}
+                        {% set imageFilename = jeu.image.lien|split('/')|last %}
+                        <img class="game-edit-image" src="{{ asset('img/jeux/' ~ imageFilename) }}" alt="Jaquette actuelle de {{ jeu.titre }}">
+                    {% else %}
+                        <p class="game-edit-image-empty">Aucune jaquette enregistrée.</p>
+                    {% endif %}
+
+                    <p class="game-image-intro">Remplacez la jaquette de votre jeu.</p>
+                    {% set imageInputId = form.imageFile.vars.id %}
+                    <label class="game-image-upload" for="{{ imageInputId }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5h14V14"></path>
+                        </svg>
+                        <strong>Déposer une image ici</strong>
+                        <span class="game-image-upload__status" role="status">JPG, PNG ou WebP · 5 Mo max.</span>
+                    </label>
+                    {{ form_widget(form.imageFile, { attr: { id: imageInputId, class: 'game-image-input', accept: 'image/jpeg,image/png,image/webp' } }) }}
+                    {{ form_errors(form.imageFile) }}
+                    <label class="game-image-browse" for="{{ imageInputId }}">Parcourir</label>
+                    <p class="game-edit-image-help">L’image actuelle est conservée si aucun fichier n’est choisi.</p>
+                </aside>
+            {{ form_end(form) }}
+        </div>
+    </section>
+{% endblock %}

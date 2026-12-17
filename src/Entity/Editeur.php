@@ -18,14 +18,14 @@ class Editeur
     private ?string $nomEditeur = null;
 
     /**
-     * @var Collection<int, Console>
+     * @var Collection<int, Jeux>
      */
-    #[ORM\OneToMany(targetEntity: Console::class, mappedBy: 'editeur')]
-    private Collection $consoles;
+    #[ORM\OneToMany(targetEntity: Jeux::class, mappedBy: 'editeur')]
+    private Collection $jeux;
 
     public function __construct()
     {
-        $this->consoles = new ArrayCollection();
+        $this->jeux = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -46,21 +46,29 @@ class Editeur
     }
 
     /**
-     * @return Collection<int, Console>
+     * @return Collection<int, Jeux>
      */
-    public function getConsoles(): Collection
+    public function getJeux(): Collection
     {
-        return $this->consoles;
+        return $this->jeux;
     }
 
-    public function addConsole(Console $console): static
+    public function addJeu(Jeux $jeu): static
     {
-        if (!$this->consoles->contains($console)) {
-            $this->consoles->add($console);
-            $console->setEditeur($this);
+        if (!$this->jeux->contains($jeu)) {
+            $this->jeux->add($jeu);
+            $jeu->setEditeur($this);
         }
 
         return $this;
     }
 
+    public function removeJeu(Jeux $jeu): static
+    {
+        if ($this->jeux->removeElement($jeu) && $jeu->getEditeur() === $this) {
+            $jeu->setEditeur(null);
+        }
+
+        return $this;
+    }
 }

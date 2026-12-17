@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ console.nomConsole }} | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/pages/consoles/form.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/console-add.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="console-add-page" aria-labelledby="console-edit-title">
+        <div class="console-add-page__inner">
+            <header class="console-add-page__heading">
+                <p class="console-add-page__eyebrow"><span aria-hidden="true"></span> Collection de consoles</p>
+                <h1 id="console-edit-title">Modifier une console</h1>
+                <p>Mettez à jour les informations de {{ console.nomConsole }}.</p>
+            </header>
+
+            {{ form_start(form, { attr: { class: 'console-add-layout', enctype: 'multipart/form-data' } }) }}
+                <div class="console-add-card">
+                    <h2>Informations principales</h2>
+                    <p class="console-add-card__intro">Les champs marqués d'un astérisque sont obligatoires.</p>
+
+                    <div class="console-add-field">
+                        {{ form_label(form.nomConsole, null, { label_attr: { class: 'console-add-required' } }) }}
+                        {{ form_widget(form.nomConsole, { attr: { placeholder: 'Ex. : Nintendo 64' } }) }}
+                        {{ form_errors(form.nomConsole) }}
+                    </div>
+
+                    <div class="console-add-grid">
+                        <div class="console-add-field">
+                            {{ form_label(form.fabricant, null, { label_attr: { class: 'console-add-required' } }) }}
+                            {{ form_widget(form.fabricant) }}
+                            {{ form_errors(form.fabricant) }}
+                        </div>
+
+                        <div class="console-add-field">
+                            {{ form_label(form.typeConsole) }}
+                            {{ form_widget(form.typeConsole) }}
+                            {{ form_errors(form.typeConsole) }}
+                        </div>
+
+                        <div class="console-add-field">
+                            {{ form_label(form.anneeSortie) }}
+                            {{ form_widget(form.anneeSortie, { attr: { inputmode: 'numeric', placeholder: 'AAAA', maxlength: 4 } }) }}
+                            {{ form_errors(form.anneeSortie) }}
+                        </div>
+
+                        <div class="console-add-field">
+                            {{ form_label(form.etat, null, { label_attr: { class: 'console-add-required' } }) }}
+                            <p class="console-add-field__help">Sélectionnez un ou plusieurs états.</p>
+                            {{ form_widget(form.etat) }}
+                            {{ form_errors(form.etat) }}
+                        </div>
+                    </div>
+
+                    <div class="console-add-actions">
+                        <a class="console-add-cancel" href="{{ path('app_console_show', { id: console.id }) }}">Annuler</a>
+                        <button class="console-add-submit" type="submit">Enregistrer les modifications</button>
+                    </div>
+                </div>
+
+                <aside class="console-image-card" aria-labelledby="console-image-title">
+                    <h2 id="console-image-title">Visuel de la pièce</h2>
+                    <p>Ajoutez ou remplacez la photo de votre console.</p>
+
+                    {% if imagePath %}
+                        <img class="console-edit-image" src="{{ asset(imagePath) }}" alt="Image actuelle de {{ console.nomConsole }}">
+                    {% endif %}
+
+                    {% set imageInputId = form.imageFile.vars.id %}
+                    <label class="console-image-upload" for="{{ imageInputId }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5h14V14"></path>
+                        </svg>
+                        <strong>Déposer une image ici</strong>
+                        <span class="console-image-upload__status" role="status">JPG, PNG ou WebP · 5 Mo max.</span>
+                    </label>
+                    {{ form_widget(form.imageFile, { attr: { id: imageInputId, class: 'console-image-input', accept: 'image/jpeg,image/png,image/webp' } }) }}
+                    {{ form_errors(form.imageFile) }}
+                    <label class="console-image-browse" for="{{ imageInputId }}">Parcourir</label>
+                    <p class="console-edit-image-help">L’image actuelle est conservée si aucun fichier n’est choisi.</p>
+                </aside>
+            {{ form_end(form) }}
+        </div>
+    </section>
+{% endblock %}

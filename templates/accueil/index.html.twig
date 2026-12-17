@@ -1,20 +1,116 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello AccueilController!{% endblock %}
+{% block title %}Accueil | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/pages/accueil.css') }}">
+{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <div class="home">
+        <section class="hero" aria-labelledby="home-title">
+            <div>
+                <p><span aria-hidden="true"></span>Le coffre des collectionneurs</p>
+                <h1 id="home-title">Le jeu mérite<br>sa collection.</h1>
+                <p>Répertoriez vos jeux et vos consoles, du premier classique à votre dernière trouvaille.</p>
+                <div class="actions">
+                    <a href="{{ path('app_jeux') }}">Explorer mes jeux <span aria-hidden="true">→</span></a>
+                    <a href="{{ path('app_console') }}">Voir mes consoles</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                {% include 'shared/_arcade-machine.html.twig' %}
+            </div>
+        </section>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+        <section class="stats" aria-label="Résumé de votre collection">
+            <article>
+                <small>/ 01</small>
+                <strong>{{ '%02d'|format(gamesCount) }}</strong>
+                <span>Jeux archivés</span>
+            </article>
+            <article>
+                <small>/ 02</small>
+                <strong>{{ '%02d'|format(consolesCount) }}</strong>
+                <span>Consoles archivées</span>
+            </article>
+            <article>
+                <small>/ 03</small>
+                <strong>{{ '%02d'|format(manufacturersCount) }}</strong>
+                <span>Fabricants</span>
+            </article>
+            <article>
+                <small>/ 04</small>
+                <strong>{{ oldestCollectionYear ?? '—' }}</strong>
+                <span>Ajout le plus ancien</span>
+            </article>
+        </section>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/theoc/Documents/workspace/smyfony/Collectionneur-JXV/src/Controller/AccueilController.php</code></li>
-        <li>Your template at <code>C:/Users/theoc/Documents/workspace/smyfony/Collectionneur-JXV/templates/accueil/index.html.twig</code></li>
-    </ul>
-</div>
+        <section class="recent" id="derniers-ajouts" aria-labelledby="recent-title">
+            <header>
+                <h2 id="recent-title">Derniers ajouts</h2>
+            </header>
+
+            {% if lastGames is empty %}
+                <p class="empty">Vos jeux ajoutés à la collection apparaîtront ici.</p>
+            {% else %}
+                <div class="games">
+                    {% for game in lastGames %}
+                        <article class="game">
+                            <div class="art">
+                                {% if gameImages[game.id] is defined %}
+                                    <img src="{{ asset(gameImages[game.id]) }}" alt="{{ game.titre }}" loading="lazy">
+                                {% else %}
+                                    <svg viewBox="0 0 220 140" aria-hidden="true">
+                                        <path d="M75 26h70l12 15v72H63V41l12-15Z"></path>
+                                        <path d="M79 45h62v34H79z" fill="none" stroke="#20231c" stroke-linejoin="round" stroke-width="4"></path>
+                                        <path d="M89 54h10v10H89zm16 0h10v10h-10zm16 0h10v10h-10zM92 88h36v5H92z"></path>
+                                        <circle cx="91" cy="104" r="4"></circle>
+                                        <circle cx="130" cy="104" r="4"></circle>
+                                    </svg>
+                                {% endif %}
+                                <span>
+                                    {% if game.dateMiseEnCollection %}
+                                        {{ game.dateMiseEnCollection|date('Y') }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </span>
+                                <span>Jeu</span>
+                            </div>
+
+                            <div class="details">
+                                <p>
+                                    {% if game.consoles is not empty %}
+                                        {% for console in game.consoles %}
+                                            {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ console.nomConsole }}
+                                        {% endfor %}
+                                    {% else %}
+                                        Plateforme non renseignée
+                                    {% endif %}
+                                </p>
+                                <h3>{{ game.titre }}</h3>
+                                <div class="meta">
+                                    {% if game.anneeSortie is not null %}
+                                        <span>Sortie : {{ '%04d'|format(game.anneeSortie) }}</span>
+                                    {% endif %}
+                                    <span>{{ game.typeJeu.nomType|default('Genre non renseigné') }}</span>
+                                    <span>
+                                        {% if game.etats is not empty %}
+                                            {% for etat in game.etats %}
+                                                {% if not loop.first %}<span aria-hidden="true"> · </span>{% endif %}{{ etat.libelleEtat }}
+                                            {% endfor %}
+                                        {% else %}
+                                            État non renseigné
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    </div>
 {% endblock %}

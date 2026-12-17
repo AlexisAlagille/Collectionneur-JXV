@@ -2,11 +2,12 @@
 
 namespace App\Entity;
 
+use App\Repository\ConsoleRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: ConsoleRepository::class)]
 class Console
 {
     #[ORM\Id]
@@ -23,9 +24,12 @@ class Console
     #[ORM\Column]
     private ?\DateTimeImmutable $dateMiseEnCollection = null;
 
-    #[ORM\ManyToOne(targetEntity: Editeur::class, inversedBy: 'consoles')]
-    #[ORM\JoinColumn(name: 'editeur_id', referencedColumnName: 'idEditeur', nullable: false)]
-    private ?Editeur $editeur = null;
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    private ?int $anneeSortie = null;
+
+    #[ORM\ManyToOne(targetEntity: Fabricant::class, inversedBy: 'consoles')]
+    #[ORM\JoinColumn(name: 'fabricant_id', referencedColumnName: 'idFabricant', nullable: false)]
+    private ?Fabricant $fabricant = null;
 
     #[ORM\OneToOne(targetEntity: Image::class)]
     #[ORM\JoinColumn(name: 'image_id', referencedColumnName: 'idImage', nullable: true, onDelete: 'SET NULL')]
@@ -102,14 +106,27 @@ class Console
         return $this;
     }
 
-    public function getEditeur(): ?Editeur
+    public function getAnneeSortie(): ?int
     {
-        return $this->editeur;
+        return $this->anneeSortie;
     }
 
-    public function setEditeur(Editeur $editeur): static
+    public function setAnneeSortie(?int $anneeSortie): static
     {
-        $this->editeur = $editeur;
+        $this->anneeSortie = $anneeSortie;
+
+        return $this;
+    }
+
+
+    public function getFabricant(): ?Fabricant
+    {
+        return $this->fabricant;
+    }
+
+    public function setFabricant(Fabricant $fabricant): static
+    {
+        $this->fabricant = $fabricant;
 
         return $this;
     }

@@ -1,0 +1,143 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collection de consoles | ArcadeVault{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/pages/consoles/collection.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/consoles.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="console-collection" aria-labelledby="console-collection-title">
+        <div class="console-collection__inner">
+            <header class="console-collection__heading">
+                <div>
+                    <p class="console-collection__eyebrow">Inventaire <span>/</span> Consoles</p>
+                    <h1 id="console-collection-title">Collection de consoles</h1>
+                    <p class="console-collection__description">Vos machines de salon, portables et pièces rétro.</p>
+                </div>
+                <a class="console-add" href="{{ path('app_console_add') }}">
+                    <span aria-hidden="true">+</span>
+                    Ajouter une console
+                </a>
+            </header>
+
+            <div class="console-tools" aria-label="Outils de collection">
+                <label class="console-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    <input
+                        id="console-search"
+                        type="search"
+                        placeholder="Rechercher une console..."
+                        aria-label="Rechercher une console"
+                        aria-controls="console-grid"
+                    >
+                </label>
+
+                <div class="console-filters" aria-label="Filtres et tri">
+                    <select class="console-filter" id="console-manufacturer-filter" aria-label="Filtrer par fabricant">
+                        <option value="">Tous les fabricants</option>
+                        {% for id, manufacturer in manufacturers %}
+                            <option value="{{ id }}">{{ manufacturer }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="console-filter" id="console-type-filter" aria-label="Filtrer par type">
+                        <option value="">Tous les types</option>
+                        {% for type in consoleTypes %}
+                            <option value="{{ type }}">{{ type }}</option>
+                        {% endfor %}
+                    </select>
+                    <select class="console-filter console-filter--sort" id="console-sort" aria-label="Trier les consoles">
+                        <option value="recent">Trier : derniers ajouts</option>
+                        <option value="oldest">Trier : premiers ajouts</option>
+                        <option value="name">Trier : nom A à Z</option>
+                        <option value="release">Trier : sorties récentes</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="console-count" aria-live="polite">
+                <span id="console-count">{{ consoles|length }}</span>
+                <span id="console-count-label">CONSOLE{% if consoles|length != 1 %}S{% endif %}</span>
+            </p>
+
+            {% if consoles is empty %}
+                <p class="console-empty">Aucune console dans votre collection pour le moment.</p>
+            {% else %}
+                <div class="console-grid" id="console-grid">
+                    {% for console in consoles %}
+                        <article
+                            class="console-card"
+                            data-name="{{ console.nomConsole|default('') }}"
+                            data-manufacturer="{{ console.fabricant ? console.fabricant.id : '' }}"
+                            data-type="{{ console.typeConsole|default('') }}"
+                            data-added="{{ console.dateMiseEnCollection ? console.dateMiseEnCollection|date('Y') : '' }}"
+                            data-release="{{ console.anneeSortie is not null ? '%04d'|format(console.anneeSortie) : '' }}"
+                        >
+                            <a class="console-card__link" href="{{ path('app_console_show', { id: console.id }) }}" aria-label="Voir les détails de {{ console.nomConsole }}">
+                                <div class="console-card__visual">
+                                    {% if console.image and console.image.lien %}
+                                        {% set imageFilename = console.image.lien|split('/')|last %}
+                                        <img
+                                            class="console-card__image"
+                                            src="{{ asset('img/consoles/' ~ imageFilename) }}"
+                                            alt="{{ console.nomConsole }}"
+                                            loading="lazy"
+                                        >
+                                    {% else %}
+                                        <div class="console-card__placeholder" role="img" aria-label="Image non renseignée pour {{ console.nomConsole }}">
+                                            <svg viewBox="0 0 180 100" aria-hidden="true">
+                                                <path d="M37 27h106c12 0 20 7 23 19l7 27c2 8-7 14-14 9l-19-14H40L21 82c-7 5-16-1-14-9l7-27c3-12 11-19 23-19Z"></path>
+                                                <path class="console-card__placeholder-detail" d="M44 48h30m-15-15v30m52-17h1m17 10h1"></path>
+                                            </svg>
+                                        </div>
+                                    {% endif %}
+                                    <span class="console-card__year">
+                                        {% if console.dateMiseEnCollection %}
+                                            Ajoutée en {{ console.dateMiseEnCollection|date('Y') }}
+                                        {% else %}
+                                            Date non renseignée
+                                        {% endif %}
+                                    </span>
+                                    <span class="console-card__category">Matériel</span>
+                                </div>
+
+                                <div class="console-card__details">
+                                    <p class="console-card__manufacturer">
+                                        {{ console.fabricant ? console.fabricant.nomFabricant : 'Fabricant non renseigné' }}
+                                    </p>
+                                    <h2 class="console-card__name">{{ console.nomConsole|default('Console sans nom') }}</h2>
+                                    <div class="console-card__metadata">
+                                        {% if console.anneeSortie is not null %}
+                                            <span>Sortie : {{ '%04d'|format(console.anneeSortie) }}</span>
+                                        {% endif %}
+                                        <span>{{ console.typeConsole|default('Type non renseigné') }}</span>
+                                    </div>
+                                    <div class="console-card__states" aria-label="États de la console">
+                                        {% for etat in console.etats %}
+                                            <span class="console-card__state">{{ etat.libelleEtat }}</span>
+                                        {% else %}
+                                            <span class="console-card__state console-card__state--empty">État non renseigné</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="console-card__edit" href="{{ path('app_console_edit', { id: console.id }) }}">Modifier</a>
+                        </article>
+                    {% endfor %}
+                </div>
+                <p class="console-empty" id="console-filter-empty" role="status" hidden>
+                    Aucune console ne correspond à ces filtres.
+                </p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

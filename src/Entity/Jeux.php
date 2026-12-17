@@ -27,9 +27,16 @@ class Jeux
     #[ORM\Column]
     private ?\DateTimeImmutable $dateMiseEnCollection = null;
 
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    private ?int $anneeSortie = null;
+
     #[ORM\ManyToOne(targetEntity: TypeJeu::class, inversedBy: 'jeux')]
     #[ORM\JoinColumn(name: 'type_jeu_id', referencedColumnName: 'idType', nullable: false)]
     private ?TypeJeu $typeJeu = null;
+
+    #[ORM\ManyToOne(targetEntity: Editeur::class, inversedBy: 'jeux')]
+    #[ORM\JoinColumn(name: 'editeur_id', referencedColumnName: 'idEditeur', nullable: true)]
+    private ?Editeur $editeur = null;
 
     #[ORM\OneToOne(targetEntity: Image::class)]
     #[ORM\JoinColumn(name: 'image_id', referencedColumnName: 'idImage', nullable: true, onDelete: 'SET NULL')]
@@ -123,6 +130,18 @@ class Jeux
         return $this;
     }
 
+    public function getAnneeSortie(): ?int
+    {
+        return $this->anneeSortie;
+    }
+
+    public function setAnneeSortie(?int $anneeSortie): static
+    {
+        $this->anneeSortie = $anneeSortie;
+
+        return $this;
+    }
+
     public function getTypeJeu(): ?TypeJeu
     {
         return $this->typeJeu;
@@ -131,6 +150,25 @@ class Jeux
     public function setTypeJeu(TypeJeu $typeJeu): static
     {
         $this->typeJeu = $typeJeu;
+
+        return $this;
+    }
+
+    public function getEditeur(): ?Editeur
+    {
+        return $this->editeur;
+    }
+
+    public function setEditeur(?Editeur $editeur): static
+    {
+        if ($this->editeur === $editeur) {
+            return $this;
+        }
+
+        $previousEditeur = $this->editeur;
+        $this->editeur = $editeur;
+        $previousEditeur?->removeJeu($this);
+        $editeur?->addJeu($this);
 
         return $this;
     }
