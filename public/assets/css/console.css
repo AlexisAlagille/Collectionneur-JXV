@@ -231,6 +231,29 @@
     outline-offset: -3px;
 }
 
+.console-card__edit {
+    display: flex;
+    width: fit-content;
+    margin: 0 17px 15px auto;
+    padding: 6px 10px;
+    border: 1px solid #303746;
+    border-radius: 6px;
+    color: #d3ff5a;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.console-card__edit:hover {
+    border-color: #d3ff5a;
+    background: rgb(211 255 90 / 7%);
+}
+
+.console-card__edit:focus-visible {
+    outline: 2px solid #d3ff5a;
+    outline-offset: 3px;
+}
+
 .console-card:hover {
     transform: translateY(-3px);
     border-color: #444c5e;
@@ -500,6 +523,201 @@
     .console-filter:hover {
         transform: none;
     }
+}
+
+.console-detail-page {
+    min-height: calc(100vh - 90px);
+    padding: clamp(32px, 5vw, 58px) 24px 68px;
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(55 66 91 / 18%), transparent 48%),
+        #0c0e14;
+    color: #f2f3ef;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.console-detail-page__inner {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.console-detail-back {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #d3ff5a;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.console-detail-back:hover {
+    text-decoration: underline;
+}
+
+.console-detail-heading {
+    margin-bottom: 28px;
+}
+
+.console-detail-heading h1 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+}
+
+.console-detail-heading > div > p:last-child {
+    margin: 10px 0 0;
+    color: #9299a8;
+    font-size: 14px;
+}
+
+.console-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.console-detail-art,
+.console-detail-card {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #2c3240;
+    border-radius: 14px;
+    background: linear-gradient(155deg, #171b25 0%, #141720 100%);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 16%);
+}
+
+.console-detail-art__visual {
+    --console-accent: #80dfc2;
+    position: relative;
+    display: grid;
+    min-height: 340px;
+    overflow: hidden;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--console-accent) 20%, transparent), transparent 52%),
+        linear-gradient(145deg, #1d403b, #17332f);
+    isolation: isolate;
+}
+
+.console-detail-art__visual::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, transparent 0 13px, rgb(255 255 255 / 5%) 13px 15px);
+    content: "";
+}
+
+.console-detail-art__image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 48px);
+    max-height: 280px;
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
+}
+
+.console-detail-art__placeholder {
+    width: min(48%, 200px);
+    color: var(--console-accent);
+}
+
+.console-detail-art__placeholder svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+}
+
+.console-detail-art__placeholder svg path + path {
+    fill: none;
+    stroke: #172019;
+    stroke-linecap: round;
+    stroke-width: 5px;
+}
+
+.console-detail-art__year,
+.console-detail-art__category {
+    position: absolute;
+    top: 16px;
+    padding: 5px 8px;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 4px;
+    background: rgb(12 14 20 / 78%);
+    color: rgb(255 255 255 / 78%);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.console-detail-art__year {
+    left: 16px;
+}
+
+.console-detail-art__category {
+    right: 16px;
+}
+
+.console-detail-art figcaption {
+    padding: 12px 16px;
+    color: #9299a8;
+    font-size: 12px;
+}
+
+.console-detail-card {
+    padding: 22px;
+}
+
+.console-detail-card h2 {
+    margin: 0 0 10px;
+    color: #f2f3ef;
+    font-size: 19px;
+    letter-spacing: -0.025em;
+}
+
+.console-detail-list {
+    margin: 0;
+}
+
+.console-detail-list > div {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.3fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #303746;
+}
+
+.console-detail-list dt {
+    color: #9299a8;
+    font-size: 13px;
+}
+
+.console-detail-list dd {
+    margin: 0;
+    color: #f2f3ef;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.console-detail-states {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.console-detail-states span {
+    padding: 4px 8px;
+    border: 1px solid rgb(211 255 90 / 20%);
+    border-radius: 999px;
+    background: rgb(211 255 90 / 7%);
+    color: #d3ff8a;
+    font-size: 11px;
+    line-height: 1.2;
 }
 
 .console-detail-page {
@@ -997,6 +1215,23 @@
 
 .console-image-card > p {
     margin: 14px 0 12px;
+}
+
+.console-edit-image {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    margin: 0 0 12px;
+    border-radius: 7px;
+    background: #11141b;
+    object-fit: contain;
+}
+
+.console-image-card > .console-edit-image-help {
+    margin: 10px 0 0;
+    color: #8f96a6;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 .console-image-upload {

@@ -93,6 +93,62 @@ final class ConsoleController extends AbstractController
         ]);
     }
 
+    #[Route('/console/edit/{id}', name: 'app_console_edit', requirements: ['id' => '\d+'])]
+    #[IsGranted('ROLE_USER')]
+    public function edit(
+        ConsoleRepository $consoleRepository,
+        EntityManagerInterface $em,
+        #[CurrentUser] User $user,
+        Request $request,
+        int $id,
+    ): Response {
+        $console = $consoleRepository->findConsoleByIdForUser($id, $user);
+
+        if ($console === null) {
+            throw $this->createNotFoundException('Console non trouvée ou vous n\'avez pas la permission de la modifier.');
+        }
+
+        $form = $this->createForm(ConsoleType::class, $console);
+        $form->get('etat')->setData($console->getEtats()->toArray());
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $anneeSortie = $form->get('anneeSortie')->getData();
+            $console->setAnneeSortie($anneeSortie !== null && $anneeSortie !== ''
+                ? (int) $anneeSortie
+                : null);
+
+            foreach ($console->getEtats()->toArray() as $etat) {
+                $console->removeEtat($etat);
+            }
+            foreach ($form->get('etat')->getData() as $etat) {
+                $console->addEtat($etat);
+            }
+
+            $imageFile = $form->get('imageFile')->getData();
+            if ($imageFile !== null) {
+                $filename = bin2hex(random_bytes(16)).'.'.$imageFile->guessExtension();
+                $imageFile->move($this->getParameter('kernel.project_dir').'/public/img/consoles', $filename);
+
+                $image = new Image();
+                $image->setLien('/img/consoles/'.$filename);
+                $em->persist($image);
+                $console->setImage($image);
+            }
+
+            $em->flush();
+            $this->addFlash('success', 'La console a été modifiée.');
+
+            return $this->redirectToRoute('app_console');
+        }
+
+        return $this->render('console/edit.html.twig', [
+            'console' => $console,
+            'form' => $form,
+            'imagePath' => $this->getLocalImagePath($console),
+        ]);
+    }
+
     private function getLocalImagePath(Console $console): ?string
     {
         $imageUrl = $console->getImage()?->getLien();

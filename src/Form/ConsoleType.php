@@ -54,6 +54,9 @@ class ConsoleType extends AbstractType
                 'label' => 'Année de sortie',
                 'mapped' => false,
                 'required' => false,
+                'data' => $options['data'] instanceof Console && $options['data']->getAnneeSortie() !== null
+                    ? sprintf('%04d', $options['data']->getAnneeSortie())
+                    : '',
                 'constraints' => [
                     new Regex(
                         pattern: '/^(?!0000$)[0-9]{4}$/',
