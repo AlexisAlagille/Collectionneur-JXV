@@ -130,7 +130,18 @@
                                     </div>
                                 </div>
                             </a>
-                            <a class="console-card__edit" href="{{ path('app_console_edit', { id: console.id }) }}">Modifier</a>
+                            <div class="console-card__actions">
+                                <a class="console-card__edit" href="{{ path('app_console_edit', { id: console.id }) }}">Modifier</a>
+                                <form
+                                    class="console-card__remove-form"
+                                    method="post"
+                                    action="{{ path('app_console_remove', { id: console.id }) }}"
+                                    onsubmit="return confirm('Retirer cette console de votre collection ?');"
+                                >
+                                    <input type="hidden" name="_token" value="{{ csrf_token('remove_console_' ~ console.id) }}">
+                                    <button class="console-card__remove" type="submit">Supprimer</button>
+                                </form>
+                            </div>
                         </article>
                     {% endfor %}
                 </div>

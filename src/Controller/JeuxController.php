@@ -179,6 +179,33 @@ final class JeuxController extends AbstractController
         ]);
     }
 
+    #[Route('/jeux/remove/{id}', name: 'app_jeux_remove', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_USER')]
+    public function remove(
+        #[CurrentUser] User $user,
+        JeuxRepository $jeuxRepository,
+        EntityManagerInterface $entityManager,
+        Request $request,
+        int $id,
+    ): Response {
+        if (!$this->isCsrfTokenValid('remove_game_'.$id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        $jeu = $jeuxRepository->findGameById($id, $user);
+
+        if ($jeu === null) {
+            throw $this->createNotFoundException('Jeu non trouvé dans votre collection.');
+        }
+
+        $user->removeJeu($jeu);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Le jeu a été retiré de votre collection.');
+
+        return $this->redirectToRoute('app_jeux');
+    }
+
     private function getLocalImagePath(Jeux $jeu): ?string
     {
         $imageUrl = $jeu->getImage()?->getLien();
