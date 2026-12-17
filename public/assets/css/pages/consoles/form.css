@@ -1,0 +1,419 @@
+.console-add-page {
+    min-height: calc(100vh - 90px);
+    padding: 50px 24px 64px;
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(55 66 91 / 14%), transparent 48%),
+        #0c0f15;
+    color: #f2f3ef;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.console-add-page__inner {
+    width: min(1024px, 100%);
+    margin: 0 auto;
+}
+
+.console-add-page__heading {
+    margin-bottom: 24px;
+}
+
+.console-add-page__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 13px;
+    color: #d3ff58;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.console-add-page__eyebrow span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d3ff58;
+    box-shadow: 0 0 10px rgb(211 255 88 / 50%);
+}
+
+.console-add-page__heading h1 {
+    margin: 0;
+    color: #f7f7f8;
+    font-size: clamp(38px, 5vw, 44px);
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.console-add-page__heading > p:last-child {
+    margin: 10px 0 0;
+    color: #8f96a6;
+    font-size: 14px;
+}
+
+.console-add-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.62fr) minmax(240px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.console-add-card,
+.console-image-card {
+    border: 1px solid #2a3040;
+    border-radius: 10px;
+    background: #151922;
+}
+
+.console-add-card {
+    min-height: 520px;
+    padding: 20px 20px 16px;
+}
+
+.console-add-card h2,
+.console-image-card h2 {
+    margin: 0;
+    color: #f4f4f5;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.console-add-card__intro,
+.console-image-card > p {
+    margin: 15px 0 23px;
+    color: #8f96a6;
+    font-size: 12px;
+}
+
+.console-add-card__intro {
+    padding-bottom: 13px;
+    border-bottom: 1px solid #303746;
+}
+
+.console-add-field {
+    display: grid;
+    gap: 7px;
+}
+
+.console-add-field label {
+    color: #f0f1f3;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.console-add-field label.console-add-required::after {
+    content: " *";
+    color: #d3ff58;
+}
+
+.console-add-field input,
+.console-add-field select,
+.console-add-field textarea {
+    width: 100%;
+    border: 1px solid #303746;
+    border-radius: 7px;
+    outline: none;
+    background: #10131a;
+    color: #f1f2f4;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.console-add-field input,
+.console-add-field select {
+    height: 44px;
+    padding: 0 12px;
+}
+
+.console-add-field textarea {
+    min-height: 76px;
+    resize: vertical;
+    padding: 12px;
+}
+
+.console-add-field input::placeholder,
+.console-add-field textarea::placeholder,
+.console-add-field select:invalid {
+    color: #777f8f;
+}
+
+.console-add-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='m1 2.5 3 3 3-3' fill='none' stroke='%238b93a3' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-position: right 13px center;
+    background-repeat: no-repeat;
+}
+
+.console-add-field select option {
+    background: #151922;
+}
+
+.console-add-field__help {
+    margin: -2px 0 2px;
+    color: #8f96a6;
+    font-size: 11px;
+}
+
+.console-add-field .console-add-state-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.console-add-state-options > div {
+    position: relative;
+    min-width: 0;
+}
+
+.console-add-field .console-add-state-options input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.console-add-field .console-add-state-options label {
+    position: relative;
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 8px 10px 8px 34px;
+    border: 1px solid #303746;
+    border-radius: 7px;
+    background: #10131a;
+    color: #cbd0da;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.console-add-state-options label::before {
+    position: absolute;
+    left: 11px;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #596173;
+    border-radius: 4px;
+    content: "";
+}
+
+.console-add-state-options input[type="checkbox"]:checked + label {
+    border-color: rgb(211 255 88 / 55%);
+    background: rgb(211 255 88 / 7%);
+    color: #f2f3ef;
+}
+
+.console-add-state-options input[type="checkbox"]:checked + label::before {
+    border-color: #d3ff58;
+    background: #d3ff58;
+}
+
+.console-add-state-options input[type="checkbox"]:checked + label::after {
+    position: absolute;
+    left: 16px;
+    width: 4px;
+    height: 7px;
+    border: solid #171b10;
+    border-width: 0 1.5px 1.5px 0;
+    content: "";
+    transform: translateY(-1px) rotate(45deg);
+}
+
+.console-add-state-options input[type="checkbox"]:focus-visible + label {
+    outline: 2px solid #d3ff58;
+    outline-offset: 2px;
+}
+
+.console-add-state-options label:hover {
+    border-color: #596173;
+}
+
+.console-add-field input:focus,
+.console-add-field select:focus,
+.console-add-field textarea:focus {
+    border-color: #d3ff58;
+    box-shadow: 0 0 0 3px rgb(211 255 88 / 10%);
+}
+
+.console-add-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    margin-top: 20px;
+}
+
+.console-add-field--notes {
+    margin-top: 42px;
+}
+
+.console-add-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 13px;
+    border-top: 1px solid #303746;
+}
+
+.console-add-actions button {
+    height: 39px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.console-add-cancel {
+    display: inline-flex;
+    min-width: 74px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #303746;
+    background: #151922;
+    color: #f1f2f4;
+    text-decoration: none;
+}
+
+.console-add-submit {
+    min-width: 125px;
+    border: 0;
+    background: #d3ff58;
+    color: #171b10;
+}
+
+.console-image-card {
+    min-height: 250px;
+    padding: 20px 20px 16px;
+}
+
+.console-image-card > p {
+    margin: 14px 0 12px;
+}
+
+.console-edit-image {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    margin: 0 0 12px;
+    border-radius: 7px;
+    background: #11141b;
+    object-fit: contain;
+}
+
+.console-image-card > .console-edit-image-help {
+    margin: 10px 0 0;
+    color: #8f96a6;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.console-image-upload {
+    display: grid;
+    min-height: 135px;
+    place-items: center;
+    align-content: center;
+    gap: 7px;
+    border: 1px dashed #303746;
+    border-radius: 8px;
+    background: #11141b;
+    text-align: center;
+    cursor: pointer;
+}
+
+.console-image-upload svg {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 3px;
+    fill: none;
+    stroke: #d3ff58;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.console-image-upload strong {
+    color: #f1f2f4;
+    font-size: 12px;
+}
+
+.console-image-upload span {
+    color: #777f8f;
+    font-size: 11px;
+}
+
+.console-image-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.console-image-browse {
+    display: flex;
+    width: 100%;
+    height: 39px;
+    margin-top: 12px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    background: #303746;
+    color: #e7e8eb;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.console-image-browse:hover {
+    background: #3a4354;
+}
+
+.console-image-upload__status {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.console-add-cancel:focus-visible,
+.console-add-submit:focus-visible,
+.console-image-browse:focus-visible,
+.console-image-upload:focus-within {
+    outline: 2px solid #d3ff58;
+    outline-offset: 3px;
+}
+
+
+@media (max-width: 760px) {
+    .console-add-page {
+        padding: 34px 16px 48px;
+    }
+
+    .console-add-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .console-image-card {
+        grid-row: 1;
+    }
+
+    .console-add-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .console-add-field--notes {
+        margin-top: 24px;
+    }
+}
