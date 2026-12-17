@@ -16,7 +16,7 @@
         {% if app.user %}
         <header class="site-header">
             <nav class="site-nav" aria-label="Navigation principale">
-                <a class="brand" href="/" aria-label="ArcadeVault - Accueil">
+                <h1 class="brand" href="/" aria-label="ArcadeVault - Accueil">
                     <span class="brand-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M7.2 8.2h9.6a3 3 0 0 1 2.9 2.3l1 4.1a2.1 2.1 0 0 1-3.5 2l-2-1.8H8.8l-2 1.8a2.1 2.1 0 0 1-3.5-2l1-4.1a3 3 0 0 1 2.9-2.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -24,11 +24,11 @@
                         </svg>
                     </span>
                     <span>ArcadeVault</span>
-                </a>
+                </h1>
                 <div class="primary-links">
                     <a href="{{ path('app_accueil') }}"{% if app.request.attributes.get('_route') == 'app_accueil' %} aria-current="page"{% endif %}>Accueil</a>
-                    <a href="{{ path('app_jeux') }}"{% if app.request.attributes.get('_route') in ['app_jeux', 'app_jeux_add', 'app_jeux_show', 'app_jeux_edit'] %} aria-current="page"{% endif %}>Jeux</a>
-                    <a href="{{ path('app_console') }}"{% if app.request.attributes.get('_route') in ['app_console', 'app_console_add', 'app_console_show', 'app_console_edit'] %} aria-current="page"{% endif %}>Consoles</a>
+                    <a href="{{ path('app_jeux') }}"{% if app.request.attributes.get('_route') starts with 'app_jeux' %} aria-current="page"{% endif %}>Jeux</a>
+                    <a href="{{ path('app_console') }}"{% if app.request.attributes.get('_route') starts with 'app_console' %} aria-current="page"{% endif %}>Consoles</a>
                 </div>
 
                 <span class="nav-spacer" aria-hidden="true"></span>
