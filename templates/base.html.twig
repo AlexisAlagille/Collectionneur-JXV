@@ -10,6 +10,7 @@
         {% endblock %}
 
         {% block javascripts %}
+            <script src="{{ asset('assets/js/profile-menu.js') }}" defer></script>
         {% endblock %}
     </head>
     <body>
@@ -38,9 +39,14 @@
                     <span>MA COLLECTION</span>
                 </a>
 
-                <button class="profile-button" type="button">
-                    {{ app.user.nom }} {{ app.user.prenom }} <span aria-hidden="true">▾</span>
-                </button>
+                <details class="profile-menu">
+                    <summary class="profile-button">
+                        {{ app.user.nom }} {{ app.user.prenom }} <span aria-hidden="true">▾</span>
+                    </summary>
+                    <div class="profile-menu__dropdown">
+                        <a href="{{ logout_path() }}">Déconnexion</a>
+                    </div>
+                </details>
             </nav>
         </header>
         {% endif %}
